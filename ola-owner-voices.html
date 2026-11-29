@@ -90,8 +90,11 @@
   .agree { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font: 600 17px var(--font-body); color: var(--ink); }
   .agree input { width: 24px; height: 24px; margin: 0; accent-color: var(--sea); flex: none; }
   .agree:has(input:focus-visible) { outline: 3px solid var(--terra); outline-offset: 2px; border-radius: 6px; }
-  .rec:disabled { opacity: .35; cursor: default; }
-  .linkbtn.off { opacity: .4; pointer-events: none; }
+  .consent { display: flex; align-items: flex-start; font: 500 15px/1.45 var(--font-body); border: 1.5px solid var(--line); background: var(--limestone); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; transition: border-color .15s, background-color .15s; }
+  .consent input { margin-top: 1px; }
+  .consent.nudge { border-color: var(--terra); background: var(--terra-soft); }
+  .step[data-step="6"] .hint { margin-bottom: 14px; }
+  .step[data-step="6"] .cam { max-height: 46vh; margin-top: 2px; }
   .rec { width: 72px; height: 72px; border-radius: 50%; border: 5px solid var(--paper); outline: 2px solid var(--terra); background: var(--terra); cursor: pointer; position: relative; }
   .rec.on { background: var(--paper); }
   .rec.on::after { content: ""; position: absolute; inset: 18px; background: var(--terra); border-radius: 5px; }
@@ -202,20 +205,17 @@
   <!-- 6 Sent. Then the one extra ask: a short video. Nothing here can lose the words already sent. -->
   <section class="step" data-step="6">
     <p class="sent"><span class="en">Your words have reached Aleks.</span><span class="pl">Twoje słowa dotarły do Aleks.</span></p>
-    <h2><span class="en">Thank you, <span class="nm"></span>. One more thing, if you have twenty seconds.</span><span class="pl">Dziękuję, <span class="nm"></span>. Jeszcze jedno, jeśli masz dwadzieścia sekund.</span></h2>
-    <p class="hint"><span class="en">Would you say it on video? A short clip helps the next owner more than anything I could write myself. Hold up your phone and talk as if to a friend.</span><span class="pl">Powiesz to na wideo? Krótkie nagranie pomoże kolejnemu właścicielowi bardziej niż cokolwiek, co sama napiszę. Weź telefon i mów jak do znajomego.</span></p>
-    <div class="prompts"><span class="en">Not sure what to say? Where your property is, what changed for you, and what you would tell another owner.</span><span class="pl">Nie wiesz, co powiedzieć? Gdzie jest nieruchomość, co się zmieniło i co powiedziałbyś innemu właścicielowi.</span></div>
-    <div class="promise">
-      <p><span class="en">Your video is for my website and my business pages on social media, so future owners can see who they would be trusting with their home.</span><span class="pl">Twoje wideo pojawi się na mojej stronie i na profilach mojej firmy w mediach społecznościowych, żeby przyszli właściciele widzieli, komu powierzają swój dom.</span></p>
-      <label class="agree"><input type="checkbox" id="vidagree"><span class="en">I agree</span><span class="pl">Zgadzam się</span></label>
-    </div>
-    <div class="cam" id="cam">
+    <h2><span class="en">Thank you, <span class="nm"></span>. One more thing?</span><span class="pl">Dziękuję, <span class="nm"></span>. Jeszcze jedno?</span></h2>
+    <p class="hint"><span class="en">Would you say it on video? Twenty seconds on your phone, as if telling a friend.</span><span class="pl">Powiesz to na wideo? Dwadzieścia sekund telefonem, jak do znajomego.</span></p>
+    <label class="agree consent" id="agreebox"><input type="checkbox" id="vidagree"><span class="en">Aleks may show my video on her website and her business pages on social media.</span><span class="pl">Aleks może pokazać moje wideo na swojej stronie i na profilach swojej firmy w mediach społecznościowych.</span></label>
+    <div class="camrow" id="startrow"><button class="btn block" type="button" id="startbtn"><span class="en">Record a video</span><span class="pl">Nagraj wideo</span></button></div>
+    <div class="prompts" id="prompts" hidden><span class="en">Where your property is, what changed for you, and what you would tell another owner.</span><span class="pl">Gdzie jest nieruchomość, co się zmieniło i co powiedziałbyś innemu właścicielowi.</span></div>
+    <div class="cam" id="cam" hidden>
       <video id="preview" autoplay muted playsinline></video>
       <div class="timer" id="timer" hidden>0:00</div>
-      <div class="idle" id="idle"><div><b><span class="en">Tap the button to turn on the camera</span><span class="pl">Dotknij przycisku, by włączyć kamerę</span></b><span class="en">Tick “I agree” above first.</span><span class="pl">Najpierw zaznacz „Zgadzam się” powyżej.</span></div></div>
     </div>
-    <div class="camrow"><button class="rec" id="recbtn" type="button" aria-label="Record"></button></div>
-    <p class="tiny" id="camnote" style="text-align:center;margin-top:10px"></p>
+    <div class="camrow" id="recrow" hidden><button class="rec" id="recbtn" type="button" aria-label="Record"></button></div>
+    <p class="tiny" id="camnote" style="text-align:center;margin:10px 0 0"></p>
     <div class="camrow" id="afterrec" hidden>
       <button class="btn quiet" type="button" id="redo"><span class="en">Record again</span><span class="pl">Nagraj jeszcze raz</span></button>
       <button class="btn" type="button" id="keepvid"><span class="en">Send this one</span><span class="pl">Wyślij to</span></button>
@@ -225,8 +225,8 @@
       <input id="file" type="file" accept="video/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
     </div>
     <p class="picked" id="picked" hidden></p>
-    <p class="tiny" id="vidnote" style="text-align:center;margin-top:12px"></p>
-    <div class="nav"><span></span><button class="btn ghost" type="button" id="skipvid"><span class="en">No video, I am done</span><span class="pl">Bez wideo, kończę</span></button></div>
+    <p class="tiny" id="vidnote" style="text-align:center;margin:8px 0 0"></p>
+    <div class="nav" style="margin-top:6px;justify-content:center"><button class="btn ghost" type="button" id="skipvid"><span class="en">No video, I am done</span><span class="pl">Bez wideo, kończę</span></button><span hidden></span></div>
   </section>
 
   <!-- 7 Done -->
@@ -320,13 +320,15 @@
     return '';
   }
   function canRecord() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+  /* A browser that cannot record gets one button that opens the phone's own videos instead. */
   if (!canRecord()) {
-    $('cam').hidden = true; $('recbtn').parentNode.hidden = true;
-    $('camnote').textContent = t('This browser cannot record here. Choose a video from your phone, or skip this step.', 'Ta przeglądarka nie nagrywa tutaj. Wybierz wideo z telefonu albo pomiń ten krok.');
+    $('startbtn').innerHTML = '<span class="en">Choose a video from your phone</span><span class="pl">Wybierz wideo z telefonu</span>';
+    $('uploadrow').hidden = true;
   }
   function startCamera() {
     return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }, audio: true }).then(function (s) {
-      stream = s; preview.srcObject = s; preview.muted = true; preview.classList.remove('play'); preview.controls = false; preview.play(); $('idle').hidden = true;
+      stream = s; preview.srcObject = s; preview.muted = true; preview.classList.remove('play'); preview.controls = false; preview.play();
+      $('cam').hidden = false; $('prompts').hidden = false; $('recrow').hidden = false; $('startrow').hidden = true;
       track('camera_on');
     }).catch(function (err) { track('camera_failed', (err && err.name) || ''); $('camnote').textContent = t('No camera access. You can choose a video from your phone instead, or skip.', 'Brak dostępu do kamery. Możesz wybrać wideo z telefonu albo pominąć.'); throw new Error('nocam'); });
   }
@@ -336,7 +338,7 @@
     if (timerId) { clearInterval(timerId); timerId = null; }
   }
   function showKept(label) {
-    $('afterrec').hidden = false; $('uploadrow').hidden = true; $('picked').hidden = true;
+    $('afterrec').hidden = false; $('uploadrow').hidden = true; $('picked').hidden = true; $('prompts').hidden = true;
     $('camnote').textContent = label; $('vidnote').textContent = ''; $('vidnote').classList.remove('bad');
   }
   function startRec() {
@@ -361,13 +363,29 @@
   function stopRec() { if (timerId) { clearInterval(timerId); timerId = null; } $('recbtn').classList.remove('on'); if (rec && rec.state === 'recording') { rec.stop(); } }
   $('recbtn').addEventListener('click', function () {
     if (rec && rec.state === 'recording') { stopRec(); return; }
-    if (!stream) { startCamera().then(function () { $('camnote').textContent = t('Camera on. Tap to start recording.', 'Kamera włączona. Dotknij, by zacząć nagrywanie.'); }).catch(function () {}); return; }
+    if (!stream) { openCamera(); return; }
     startRec();
   });
+  function openCamera() {
+    startCamera().then(function () {
+      $('camnote').textContent = t('Camera on. Tap the red button to start.', 'Kamera włączona. Dotknij czerwonego przycisku, by zacząć.');
+      try { $('cam').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    }).catch(function () {});
+  }
+  function nudge() {
+    $('agreebox').classList.add('nudge');
+    $('camnote').textContent = t('Tick the box above first.', 'Najpierw zaznacz pole powyżej.');
+  }
+  $('startbtn').addEventListener('click', function () {
+    if (!videoAgreed()) { nudge(); return; }
+    if (!canRecord()) { $('file').click(); return; }
+    openCamera();
+  });
+  document.querySelector('#uploadrow .linkbtn').addEventListener('click', function (ev) { if (!videoAgreed()) { ev.preventDefault(); nudge(); } });
   $('redo').addEventListener('click', function () {
     state.video = null; state.videoSource = ''; preview.controls = false; preview.src = ''; preview.classList.remove('play');
-    $('recbtn').parentNode.hidden = !canRecord(); $('afterrec').hidden = true; $('uploadrow').hidden = false;
-    $('idle').hidden = false; $('cam').hidden = !canRecord(); $('camnote').textContent = ''; $('picked').hidden = true; $('file').value = '';
+    $('recrow').hidden = true; $('startrow').hidden = false; $('afterrec').hidden = true; $('uploadrow').hidden = !canRecord();
+    $('cam').hidden = true; $('prompts').hidden = true; $('camnote').textContent = ''; $('picked').hidden = true; $('file').value = '';
     $('vidnote').textContent = ''; $('vidnote').classList.remove('bad');
   });
   /* Upload from the camera roll: the fallback for any browser that will not record. */
@@ -383,18 +401,18 @@
     track('file_chosen', f.type || '');
     stopCamera();
     state.video = f; state.videoType = f.type || ''; state.seconds = 0; state.videoSource = 'uploaded';
-    preview.srcObject = null; preview.src = URL.createObjectURL(f); preview.muted = false; preview.controls = true; preview.classList.add('play'); $('idle').hidden = true;
-    $('cam').hidden = false; $('recbtn').parentNode.hidden = true;
+    preview.srcObject = null; preview.src = URL.createObjectURL(f); preview.muted = false; preview.controls = true; preview.classList.add('play');
+    $('cam').hidden = false; $('recrow').hidden = true; $('startrow').hidden = true;
     $('picked').classList.remove('bad');
     showKept(t('Video chosen: ', 'Wybrano wideo: ') + f.name);
   });
 
-  /* The video is only recorded, chosen or kept once the owner has ticked "I agree". Skipping never needs it. */
+  /* The camera opens, a file is chosen and a video is sent only once the owner has ticked the consent line. Skipping never needs it. */
   function videoAgreed() { return $('vidagree').checked; }
   function gateVideo() {
     var ok = videoAgreed();
-    $('recbtn').disabled = !ok; $('file').disabled = !ok; $('keepvid').disabled = !ok;
-    document.querySelector('#uploadrow .linkbtn').classList.toggle('off', !ok);
+    $('keepvid').disabled = !ok;
+    if (ok && $('agreebox').classList.contains('nudge')) { $('agreebox').classList.remove('nudge'); $('camnote').textContent = ''; }
     if (!ok && rec && rec.state === 'recording') { stopRec(); }
   }
   $('vidagree').addEventListener('change', function () { gateVideo(); track('video_agree', videoAgreed() ? 'on' : 'off'); });
