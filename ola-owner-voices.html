@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A small favour</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Six short questions for property owners, and a short video if you like.">
+<meta name="description" content="Five short questions for property owners, and a short video if you like.">
 <meta name="theme-color" content="#F5EFE4">
 <meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,6 +106,7 @@
   .btn.ghost { background: transparent; color: var(--muted); box-shadow: none; padding-left: 8px; padding-right: 8px; }
   .btn[disabled] { opacity: .45; cursor: default; box-shadow: none; }
   .btn.block { width: 100%; }
+  .sent { display: inline-block; background: var(--sea-soft); color: var(--sea-deep); font: 600 15px var(--font-body); padding: 8px 14px; border-radius: 999px; margin: 0 0 16px; }
   .thanks { text-align: center; padding-top: 40px; padding-bottom: 40px; }
   .thanks .rule { width: 56px; height: 3px; background: var(--terra); border-radius: 3px; margin: 0 auto 22px; }
   @media (prefers-reduced-motion: reduce) { .step.active { animation: none !important; } * { transition: none !important; } }
@@ -123,7 +124,7 @@
   <section class="step" data-step="0">
     <div class="photo"><img id="heroimg" src="https://talkgueststatic.blob.core.windows.net/optimized-images/c88ef37f-72ed-4df8-9fc9-ed681eb11f0e_1920_1080.webp" alt="" loading="eager"></div>
     <h1><span class="en">Thank you for trusting me with your home.</span><span class="pl">Dziękuję za zaufanie i powierzony mi dom.</span></h1>
-    <p class="hint"><span class="en">Hi, it’s Aleks. If working together has gone well, would you say so in your own words? It helps the next owner decide. Six quick questions, about two minutes.</span><span class="pl">Cześć, tu Aleks. Jeśli nasza współpraca układa się dobrze, powiedz o tym własnymi słowami. Pomoże to kolejnemu właścicielowi w decyzji. Sześć krótkich pytań, około dwóch minut.</span></p>
+    <p class="hint"><span class="en">Hi, it’s Aleks. If working together has gone well, would you say so in your own words? It helps the next owner decide. Five quick questions, about two minutes.</span><span class="pl">Cześć, tu Aleks. Jeśli nasza współpraca układa się dobrze, powiedz o tym własnymi słowami. Pomoże to kolejnemu właścicielowi w decyzji. Pięć krótkich pytań, około dwóch minut.</span></p>
     <p class="tiny"><span class="en">You choose at the end what I may share. No pressure.</span><span class="pl">Na końcu sam decydujesz, co mogę pokazać dalej. Bez presji.</span></p>
     <div class="nav"><span></span><button class="btn" type="button" data-next><span class="en">Start</span><span class="pl">Zaczynamy</span></button></div>
   </section>
@@ -186,10 +187,23 @@
     <div class="nav"><button class="btn ghost" type="button" data-prev><span class="en">Back</span><span class="pl">Wstecz</span></button><button class="btn" type="button" data-next><span class="en">Next</span><span class="pl">Dalej</span></button></div>
   </section>
 
-  <!-- 5 Video -->
+  <!-- 5 Permission, name, send. The words go to Aleks here, before the video is ever mentioned. -->
   <section class="step" data-step="5">
-    <h2><span class="en">Say it on video, if you like.</span><span class="pl">Powiedz to na wideo, jeśli masz ochotę.</span></h2>
-    <p class="hint"><span class="en">Thirty to sixty seconds on your phone, as if telling a friend. You can skip this.</span><span class="pl">Od trzydziestu do sześćdziesięciu sekund na telefonie, jak w rozmowie ze znajomym. Możesz pominąć.</span></p>
+    <h2><span class="en">Last thing: your name</span><span class="pl">Na koniec: Twoje imię</span></h2>
+    <form id="form" autocomplete="on" novalidate>
+      <label class="f"><span class="en">Your first name</span><span class="pl">Twoje imię</span><input name="name" id="name" type="text" autocomplete="given-name" required></label>
+      <p style="margin:4px 0 18px"><label class="agree"><input type="checkbox" name="publish" value="name"><span class="en">Aleks may share my words</span><span class="pl">Aleks może pokazać moje słowa</span></label></p>
+      <button class="btn block" type="submit" id="sendbtn" disabled><span class="en">Send to Aleks</span><span class="pl">Wyślij do Aleks</span></button>
+      <p class="tiny" id="note" style="margin-top:12px"><span class="en">Add your name to send.</span><span class="pl">Wpisz imię, aby wysłać.</span></p>
+    </form>
+    <div class="nav" style="margin-top:6px"><button class="btn ghost" type="button" data-prev><span class="en">Back</span><span class="pl">Wstecz</span></button><span></span></div>
+  </section>
+
+  <!-- 6 Sent. Then the one extra ask: a short video. Nothing here can lose the words already sent. -->
+  <section class="step" data-step="6">
+    <p class="sent"><span class="en">Your words have reached Aleks.</span><span class="pl">Twoje słowa dotarły do Aleks.</span></p>
+    <h2><span class="en">Thank you, <span class="nm"></span>. One more thing, if you have twenty seconds.</span><span class="pl">Dziękuję, <span class="nm"></span>. Jeszcze jedno, jeśli masz dwadzieścia sekund.</span></h2>
+    <p class="hint"><span class="en">Would you say it on video? A short clip helps the next owner more than anything I could write myself. Hold up your phone and talk as if to a friend.</span><span class="pl">Powiesz to na wideo? Krótkie nagranie pomoże kolejnemu właścicielowi bardziej niż cokolwiek, co sama napiszę. Weź telefon i mów jak do znajomego.</span></p>
     <div class="prompts"><span class="en">Not sure what to say? Where your property is, what changed for you, and what you would tell another owner.</span><span class="pl">Nie wiesz, co powiedzieć? Gdzie jest nieruchomość, co się zmieniło i co powiedziałbyś innemu właścicielowi.</span></div>
     <div class="promise">
       <p><span class="en">Your video is for my website and my business pages on social media, so future owners can see who they would be trusting with their home.</span><span class="pl">Twoje wideo pojawi się na mojej stronie i na profilach mojej firmy w mediach społecznościowych, żeby przyszli właściciele widzieli, komu powierzają swój dom.</span></p>
@@ -204,32 +218,21 @@
     <p class="tiny" id="camnote" style="text-align:center;margin-top:10px"></p>
     <div class="camrow" id="afterrec" hidden>
       <button class="btn quiet" type="button" id="redo"><span class="en">Record again</span><span class="pl">Nagraj jeszcze raz</span></button>
-      <button class="btn" type="button" data-next id="keepvid"><span class="en">Keep this one</span><span class="pl">Zostaje to</span></button>
+      <button class="btn" type="button" id="keepvid"><span class="en">Send this one</span><span class="pl">Wyślij to</span></button>
     </div>
     <div class="camrow" id="uploadrow" style="margin-top:6px">
       <label class="linkbtn" for="file"><span class="en">Or choose a video from your phone</span><span class="pl">Albo wybierz wideo z telefonu</span></label>
       <input id="file" type="file" accept="video/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
     </div>
     <p class="picked" id="picked" hidden></p>
-    <div class="nav"><button class="btn ghost" type="button" data-prev><span class="en">Back</span><span class="pl">Wstecz</span></button><button class="btn" type="button" data-next id="skipvid"><span class="en">Skip the video</span><span class="pl">Pomiń wideo</span></button></div>
-  </section>
-
-  <!-- 6 Permission, name, send -->
-  <section class="step" data-step="6">
-    <h2><span class="en">Last thing: your name</span><span class="pl">Na koniec: Twoje imię</span></h2>
-    <form id="form" autocomplete="on" novalidate>
-      <label class="f"><span class="en">Your first name</span><span class="pl">Twoje imię</span><input name="name" id="name" type="text" autocomplete="given-name" required></label>
-      <p style="margin:4px 0 18px"><label class="agree"><input type="checkbox" name="publish" value="name"><span class="en">Aleks may share my words</span><span class="pl">Aleks może pokazać moje słowa</span></label></p>
-      <button class="btn block" type="submit" id="sendbtn" disabled><span class="en">Send to Aleks</span><span class="pl">Wyślij do Aleks</span></button>
-      <p class="tiny" id="note" style="margin-top:12px"><span class="en">Add your name to send.</span><span class="pl">Wpisz imię, aby wysłać.</span></p>
-    </form>
-    <div class="nav" style="margin-top:6px"><button class="btn ghost" type="button" data-prev><span class="en">Back</span><span class="pl">Wstecz</span></button><span></span></div>
+    <p class="tiny" id="vidnote" style="text-align:center;margin-top:12px"></p>
+    <div class="nav"><span></span><button class="btn ghost" type="button" id="skipvid"><span class="en">No video, I am done</span><span class="pl">Bez wideo, kończę</span></button></div>
   </section>
 
   <!-- 7 Done -->
   <section class="step thanks" data-step="7">
     <div class="rule"></div>
-    <h2><span class="en">Thank you, <span id="doname"></span>.</span><span class="pl">Dziękuję, <span id="doname2"></span>.</span></h2>
+    <h2><span class="en">Thank you, <span class="nm"></span>.</span><span class="pl">Dziękuję, <span class="nm"></span>.</span></h2>
     <p class="hint" id="donemsg"></p>
   </section>
 </div>
@@ -243,6 +246,7 @@
   var SUPABASE_URL = "https://mfyykvrwukchowlxywnz.supabase.co";
   var SUPABASE_KEY = "sb_publishable_kT-2p3JgFG22wh4cff5jwg_5Zrnd_Ti";
   var SLUG = "ola-owner-review";
+  var VIDEO_SLUG = "ola-owner-video";   // a video sent after the words lands as its own row, tied by the code
   var BUCKET = "ola-testimonials";
   var CONTACT_EMAIL = "";           // fallback address shown if an upload fails; set Ola's address before sending
   var MAX_SECONDS = 60;
@@ -250,8 +254,22 @@
 
   var html = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
-  var state = { step: 0, video: null, videoType: '', seconds: 0, videoSource: '' };
+  var state = { step: 0, video: null, videoType: '', seconds: 0, videoSource: '', code: '', name: '' };
   var STEPS = 8;
+  var VIDEO_STEP = 6;               // shown only after the words are sent
+
+  /* Anonymous page events: which step people reach and what happens at the camera. No names, no answers. */
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
+  function track(event, label) {
+    if (LOCAL) { return; }
+    try {
+      fetch(SUPABASE_URL + '/rest/v1/page_events', {
+        method: 'POST', keepalive: true,
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ slug: SLUG, event: event, step: state.step, label: label || null, path: location.pathname, referrer: null })
+      }).catch(function () {});
+    } catch (e) {}
+  }
 
   function pl() { return html.getAttribute('data-lang') === 'pl'; }
   function t(en, pol) { return pl() ? pol : en; }
@@ -260,18 +278,20 @@
 
   function renderProg() {
     var p = $('prog'); p.innerHTML = '';
-    for (var i = 0; i < STEPS - 1; i++) {
+    for (var i = 0; i < VIDEO_STEP; i++) {
       var b = document.createElement('i');
       if (i < state.step) { b.className = 'done'; } else if (i === state.step) { b.className = 'on'; }
       p.appendChild(b);
     }
-    p.hidden = state.step >= STEPS - 1;
+    p.hidden = state.step >= VIDEO_STEP;
   }
+  var furthest = -1;
   function go(n) {
     state.step = Math.max(0, Math.min(STEPS - 1, n));
     document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('active', parseInt(s.getAttribute('data-step'), 10) === state.step); });
     renderProg();
-    if (state.step !== 5) { stopCamera(); }
+    if (state.step !== VIDEO_STEP) { stopCamera(); }
+    if (state.step > furthest) { furthest = state.step; track(state.step === 0 ? 'view' : 'step'); }
     window.scrollTo(0, 0);
   }
   document.querySelectorAll('[data-next]').forEach(function (b) { b.addEventListener('click', function () { go(state.step + 1); }); });
@@ -307,7 +327,8 @@
   function startCamera() {
     return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }, audio: true }).then(function (s) {
       stream = s; preview.srcObject = s; preview.muted = true; preview.classList.remove('play'); preview.controls = false; preview.play(); $('idle').hidden = true;
-    }).catch(function () { $('camnote').textContent = t('No camera access. You can choose a video from your phone instead, or skip.', 'Brak dostępu do kamery. Możesz wybrać wideo z telefonu albo pominąć.'); throw new Error('nocam'); });
+      track('camera_on');
+    }).catch(function (err) { track('camera_failed', (err && err.name) || ''); $('camnote').textContent = t('No camera access. You can choose a video from your phone instead, or skip.', 'Brak dostępu do kamery. Możesz wybrać wideo z telefonu albo pominąć.'); throw new Error('nocam'); });
   }
   function stopCamera() {
     if (rec && rec.state === 'recording') { rec.stop(); }
@@ -315,8 +336,8 @@
     if (timerId) { clearInterval(timerId); timerId = null; }
   }
   function showKept(label) {
-    $('afterrec').hidden = false; $('skipvid').hidden = true; $('uploadrow').hidden = true; $('picked').hidden = true;
-    $('camnote').textContent = label;
+    $('afterrec').hidden = false; $('uploadrow').hidden = true; $('picked').hidden = true;
+    $('camnote').textContent = label; $('vidnote').textContent = ''; $('vidnote').classList.remove('bad');
   }
   function startRec() {
     chunks = []; state.videoType = mime();
@@ -328,7 +349,8 @@
       if (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); stream = null; }
       preview.srcObject = null; preview.src = URL.createObjectURL(blob); preview.muted = false; preview.controls = true; preview.classList.add('play'); preview.play();
       $('recbtn').parentNode.hidden = true; $('timer').hidden = true;
-      showKept(t('Have a look. If you like it, keep this one.', 'Obejrzyj. Jeśli się podoba, zostaje to.'));
+      track('rec_done', String(state.seconds));
+      showKept(t('Have a look. If you like it, send this one.', 'Obejrzyj. Jeśli się podoba, wyślij to.'));
     };
     rec.start(250);
     state.seconds = 0; $('timer').hidden = false; $('timer').textContent = fmt(0);
@@ -344,8 +366,9 @@
   });
   $('redo').addEventListener('click', function () {
     state.video = null; state.videoSource = ''; preview.controls = false; preview.src = ''; preview.classList.remove('play');
-    $('recbtn').parentNode.hidden = !canRecord(); $('afterrec').hidden = true; $('skipvid').hidden = false; $('uploadrow').hidden = false;
+    $('recbtn').parentNode.hidden = !canRecord(); $('afterrec').hidden = true; $('uploadrow').hidden = false;
     $('idle').hidden = false; $('cam').hidden = !canRecord(); $('camnote').textContent = ''; $('picked').hidden = true; $('file').value = '';
+    $('vidnote').textContent = ''; $('vidnote').classList.remove('bad');
   });
   /* Upload from the camera roll: the fallback for any browser that will not record. */
   $('file').addEventListener('change', function () {
@@ -354,8 +377,10 @@
     if (f.size > MAX_UPLOAD_MB * 1024 * 1024) {
       $('picked').hidden = false; $('picked').classList.add('bad');
       $('picked').textContent = t('That file is over ' + MAX_UPLOAD_MB + ' MB. Try a shorter clip.', 'Ten plik ma ponad ' + MAX_UPLOAD_MB + ' MB. Spróbuj krótszego nagrania.');
+      track('file_too_big', String(Math.round(f.size / 1048576)));
       this.value = ''; return;
     }
+    track('file_chosen', f.type || '');
     stopCamera();
     state.video = f; state.videoType = f.type || ''; state.seconds = 0; state.videoSource = 'uploaded';
     preview.srcObject = null; preview.src = URL.createObjectURL(f); preview.muted = false; preview.controls = true; preview.classList.add('play'); $('idle').hidden = true;
@@ -372,7 +397,7 @@
     document.querySelector('#uploadrow .linkbtn').classList.toggle('off', !ok);
     if (!ok && rec && rec.state === 'recording') { stopRec(); }
   }
-  $('vidagree').addEventListener('change', gateVideo);
+  $('vidagree').addEventListener('change', function () { gateVideo(); track('video_agree', videoAgreed() ? 'on' : 'off'); });
   gateVideo();
 
   /* ---------- Send ---------- */
@@ -414,9 +439,8 @@
     var name = (f.get('name') || '').trim();
     var whyText = ($('why_text').value || '').trim(), changeText = ($('change_text').value || '').trim(), recText = ($('rec_text').value || '').trim();
     $('sendbtn').disabled = true; $('note').classList.remove('bad');
-    var hasVideo = !!state.video && videoAgreed();
-    $('note').textContent = hasVideo ? t('Sending the video. It may take a moment.', 'Wysyłam wideo. To może chwilę potrwać.') : t('One moment.', 'Chwileczkę.');
-    uploadVideo(code).then(function (path) {
+    $('note').textContent = t('One moment.', 'Chwileczkę.');
+    Promise.resolve().then(function () {
       var answers = {
         code:         { n: 0, question: 'Code', answer: code, type: 'text' },
         name:         { n: 1, question: 'First name', answer: name, type: 'text' },
@@ -428,11 +452,7 @@
         recommend:    { n: 9, question: 'Would you recommend me to another owner?', answer: val('rec'), type: 'one' },
         recommendText:{ n: 10, question: 'Why, in a line?', answer: recText, type: 'text' },
         publish:      { n: 11, question: 'Permission to publish', answer: val('publish') || 'private', type: 'one' },
-        video:        { n: 12, question: 'Video path in bucket ' + BUCKET, answer: path || '', type: 'text' },
-        videoSeconds: { n: 13, question: 'Video length', answer: (hasVideo && state.videoSource === 'recorded') ? state.seconds : 0, type: 'number', unit: 's' },
-        videoSource:  { n: 14, question: 'Video source', answer: hasVideo ? (state.videoSource || '') : '', type: 'one' },
-        videoFailed:  { n: 15, question: 'Video upload failed', answer: !!(hasVideo && videoFailed), type: 'one' },
-        videoConsent: { n: 17, question: 'Agreed: video for the website and her business social media pages', answer: hasVideo, type: 'one' },
+        video:        { n: 12, question: 'Video', answer: 'asked after sending; if one came, it is a separate row with slug ' + VIDEO_SLUG + ' and the same code', type: 'text' },
         lang:         { n: 16, question: 'Language', answer: pl() ? 'pl' : 'en', type: 'one' }
       };
       var firstLine = [whyText, changeText, recText].filter(Boolean).join(' / ');
@@ -441,17 +461,57 @@
         body: JSON.stringify({ prospect_slug: SLUG, prospect_name: name.slice(0, 60), business: 'Ola owner review · ' + code, properties_target: null, answers: answers, worst_hour: firstLine || null, source: 'web' })
       }).then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } });
     }).then(function () {
-      $('doname').textContent = name; $('doname2').textContent = name;
-      var mail = CONTACT_EMAIL ? (' ' + CONTACT_EMAIL) : '';
-      $('donemsg').textContent = hasVideo && !videoFailed ? t('Your video and your words have reached Aleks.', 'Twoje wideo i słowa dotarły do Aleks.')
-        : hasVideo && videoFailed ? t('Your words have reached Aleks. The video did not make it up. If you can, send it to her by WhatsApp or email' + mail + '.', 'Twoje słowa dotarły do Aleks. Wideo się nie wysłało. Jeśli możesz, prześlij je jej przez WhatsApp lub email' + mail + '.')
-        : t('Your words have reached Aleks.', 'Twoje słowa dotarły do Aleks.');
-      go(7);
+      state.code = code; state.name = name;
+      document.querySelectorAll('.nm').forEach(function (el) { el.textContent = name; });
+      track('sent');
+      go(VIDEO_STEP);
     }).catch(function () {
       updateSend(); $('note').classList.add('bad');
       $('note').textContent = t('That did not go through. Please try again in a moment.', 'Nie udało się wysłać. Spróbuj ponownie za chwilę.');
     });
   });
+
+  /* ---------- The video, after the words are safely sent ---------- */
+  function finish(withVideo) {
+    $('donemsg').textContent = withVideo ? t('Your video has reached Aleks too.', 'Twoje wideo też dotarło do Aleks.') : t('Your words have reached Aleks.', 'Twoje słowa dotarły do Aleks.');
+    go(7);
+  }
+  function videoRow(path, failed) {
+    var answers = {
+      code:         { n: 0, question: 'Code (matches the review row)', answer: state.code, type: 'text' },
+      name:         { n: 1, question: 'First name', answer: state.name, type: 'text' },
+      video:        { n: 12, question: 'Video path in bucket ' + BUCKET, answer: path || '', type: 'text' },
+      videoSeconds: { n: 13, question: 'Video length', answer: state.videoSource === 'recorded' ? state.seconds : 0, type: 'number', unit: 's' },
+      videoSource:  { n: 14, question: 'Video source', answer: state.videoSource || '', type: 'one' },
+      videoFailed:  { n: 15, question: 'Video upload failed', answer: !!failed, type: 'one' },
+      videoConsent: { n: 17, question: 'Agreed: video for the website and her business social media pages', answer: videoAgreed(), type: 'one' },
+      lang:         { n: 16, question: 'Language', answer: pl() ? 'pl' : 'en', type: 'one' }
+    };
+    return fetch(SUPABASE_URL + '/rest/v1/intake_responses', {
+      method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ prospect_slug: VIDEO_SLUG, prospect_name: state.name.slice(0, 60), business: 'Ola owner video · ' + state.code, properties_target: null, answers: answers, worst_hour: null, source: 'web' })
+    }).catch(function () {});
+  }
+  var sendingVideo = false, failedRowSent = false;
+  $('keepvid').addEventListener('click', function () {
+    if (sendingVideo || !state.video || !videoAgreed()) { return; }
+    sendingVideo = true; $('keepvid').disabled = true; $('redo').disabled = true; $('skipvid').disabled = true;
+    $('vidnote').classList.remove('bad');
+    $('vidnote').textContent = t('Sending the video. It may take a moment, please keep this page open.', 'Wysyłam wideo. To może chwilę potrwać, nie zamykaj strony.');
+    uploadVideo(state.code).then(function (path) {
+      sendingVideo = false; $('redo').disabled = false; $('skipvid').disabled = false; gateVideo();
+      if (path) {
+        track('video_sent', state.videoSource);
+        return videoRow(path, false).then(function () { finish(true); });
+      }
+      track('video_failed', state.videoSource);
+      var mail = CONTACT_EMAIL ? (' ' + CONTACT_EMAIL) : '';
+      $('vidnote').classList.add('bad');
+      $('vidnote').textContent = t('The video did not go up. Try once more, or send it to Aleks by WhatsApp or email' + mail + '.', 'Wideo się nie wysłało. Spróbuj jeszcze raz albo prześlij je Aleks przez WhatsApp lub email' + mail + '.');
+      if (!failedRowSent) { failedRowSent = true; return videoRow('', true); }
+    });
+  });
+  $('skipvid').addEventListener('click', function () { track('video_skipped', state.video ? 'had_video' : 'none'); finish(false); });
 
   renderProg(); go(0);
 })();
