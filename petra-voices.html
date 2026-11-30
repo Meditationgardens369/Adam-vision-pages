@@ -25,7 +25,7 @@
     --sand: #FBF4EC; --paper: #FFFCF8; --sand-2: #F1E4D6; --line: #E8D8C8;
     --ink: #2E1F2B; --muted: #6A5764;
     --plum: #7A2E5C; --plum-deep: #5C1F44; --plum-soft: #F5E3EC; --on-plum: #FFFCF8;
-    --gold: #D98A1F; --gold-deep: #9A5C0C; --gold-soft: #FBEBD2;
+    --gold: #D98A1F; --gold-deep: #9A5C0C; --gold-soft: #FBEBD2; --rec: #B82D26;
     --shadow: 0 14px 34px rgba(92, 31, 68, .10);
     --shadow-btn: 0 8px 20px rgba(122, 46, 92, .24);
     --font-head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -70,7 +70,7 @@
   .chip { position: relative; display: inline-flex; align-items: center; cursor: pointer; font: 500 16px var(--font-body); color: var(--ink); background: var(--sand); border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 18px; min-height: 48px; transition: background-color .15s, border-color .15s; }
   .chip input { position: absolute; opacity: 0; pointer-events: none; }
   .chip:has(input:checked) { background: var(--plum); border-color: var(--plum); color: var(--on-plum); }
-  .chip:has(input:focus-visible), .btn:focus-visible, .lang button:focus-visible, .rec:focus-visible, .linkbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .chip:has(input:focus-visible), .btn:focus-visible, .lang button:focus-visible, .recbig:focus-visible, .idle:focus-visible, .linkbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .chip.big { font-size: 18px; padding: 14px 26px; }
   .chip.box { border-radius: 16px; align-items: flex-start; line-height: 1.4; }
 
@@ -82,16 +82,25 @@
 
   .why { font-size: 15px; color: var(--muted); margin: -8px 0 14px; }
   .prompts { background: var(--plum-soft); border-radius: 14px; padding: 12px 14px; font-size: 15px; margin-bottom: 14px; color: var(--plum-deep); }
-  .cam { position: relative; border-radius: 20px; overflow: hidden; background: var(--plum-deep); aspect-ratio: 4 / 5; max-height: 440px; margin: 0 auto 14px; }
+  .cam { position: relative; border-radius: 20px; overflow: hidden; background: var(--plum-deep); aspect-ratio: 4 / 5; max-height: min(440px, 52vh); margin: 0 auto 14px; }
+  .cam.rest { aspect-ratio: auto; max-height: none; background: transparent; overflow: visible; }
+  .cam.rest video { display: none; }
   .cam video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scaleX(-1); }
   .cam video.play { transform: none; }
   .cam .timer { position: absolute; top: 12px; left: 12px; background: var(--gold-deep); color: var(--on-plum); font: 600 14px var(--font-body); padding: 6px 12px; border-radius: 999px; }
-  .cam .idle { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; font-size: 16px; background: var(--sand-2); color: var(--ink); }
-  .cam .idle b { display: block; font: 500 24px var(--font-head); margin-bottom: 6px; }
+  /* The one thing to press: a big card with a record dot. Tapping it turns the camera on. */
+  .cam .idle { width: 100%; border: 0; cursor: pointer; display: grid; justify-items: center; gap: 12px; text-align: center; padding: 30px 22px 28px; border-radius: 20px; background: var(--plum); color: var(--on-plum); font: 400 16px/1.45 var(--font-body); box-shadow: var(--shadow-btn); }
+  .cam .idle:hover { background: var(--plum-deep); }
+  .cam .idle b { display: block; font: 500 29px/1.12 var(--font-head); }
+  .cam .idle .dot { width: 88px; height: 88px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; animation: beat 1.8s ease-in-out infinite; }
+  .cam .idle .dot::after { content: ""; width: 40px; height: 40px; border-radius: 50%; background: var(--rec); }
+  @keyframes beat { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 252, 248, .55); } 60% { box-shadow: 0 0 0 16px rgba(255, 252, 248, 0); } }
   .camrow { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
-  .rec { width: 72px; height: 72px; border-radius: 50%; border: 5px solid var(--paper); outline: 2px solid var(--plum); background: var(--plum); cursor: pointer; position: relative; }
-  .rec.on { background: var(--paper); }
-  .rec.on::after { content: ""; position: absolute; inset: 18px; background: var(--plum); border-radius: 5px; }
+  .recbig { width: 100%; min-height: 66px; border: 0; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font: 600 19px var(--font-body); background: var(--rec); color: #fff; box-shadow: 0 8px 20px rgba(184, 45, 38, .3); }
+  .recbig i { width: 20px; height: 20px; border-radius: 50%; background: #fff; flex: none; }
+  .recbig.on { background: var(--paper); color: var(--rec); box-shadow: inset 0 0 0 3px var(--rec); }
+  .recbig.on i { border-radius: 4px; background: var(--rec); animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
   .linkbtn { display: inline-block; cursor: pointer; font: 600 16px var(--font-body); color: var(--plum); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 10px 6px; }
   .picked { text-align: center; font-size: 15px; color: var(--plum-deep); margin: 8px 0 0; }
 
@@ -105,7 +114,7 @@
   .btn.block { width: 100%; }
   .thanks { text-align: center; padding-top: 40px; padding-bottom: 40px; }
   .thanks .rule { width: 56px; height: 3px; background: var(--gold); border-radius: 3px; margin: 0 auto 22px; }
-  @media (prefers-reduced-motion: reduce) { .step.active { animation: none !important; } * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .step.active, .cam .idle .dot, .recbig.on i { animation: none !important; } * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -199,26 +208,26 @@
   <!-- 5 Video -->
   <section class="step" data-step="5">
     <h2><span class="en">Say it on video, if you are comfortable.</span><span class="nl">Vertel het op video, als je dat prettig vindt.</span><span class="de">Sag es im Video, wenn du dich damit wohlfühlst.</span></h2>
-    <p class="hint"><span class="en">About a minute is perfect, and you have up to three, as if telling a friend. You can skip this.</span><span class="nl">Ongeveer een minuut is perfect, en je hebt er maximaal drie, alsof je het aan een vriend(in) vertelt. Je mag dit overslaan.</span><span class="de">Etwa eine Minute ist perfekt, und du hast bis zu drei, als würdest du es einer Freundin erzählen. Du kannst das überspringen.</span></p>
-    <p class="why"><span class="en">LEAP is hard to explain in words. Hearing you say it is what helps someone decide to come.</span><span class="nl">LEAP is moeilijk uit te leggen in woorden. Jou horen vertellen helpt iemand om te besluiten te komen.</span><span class="de">LEAP lässt sich schwer in Worte fassen. Dich erzählen zu hören hilft jemandem, sich zu entscheiden.</span></p>
-    <div class="prompts"><span class="en">Not sure what to say? Why you came, what happened on the mat, and what has been different since.</span><span class="nl">Weet je niet wat je moet zeggen? Waarom je kwam, wat er op de mat gebeurde en wat er sindsdien anders is.</span><span class="de">Du weißt nicht, was du sagen sollst? Warum du gekommen bist, was auf der Matte passiert ist und was seitdem anders ist.</span></div>
-    <div class="cam" id="cam">
+    <p class="hint"><span class="en">LEAP is hard to explain in words. Hearing you say it is what helps someone decide to come.</span><span class="nl">LEAP is moeilijk uit te leggen in woorden. Jou horen vertellen helpt iemand om te besluiten te komen.</span><span class="de">LEAP lässt sich schwer in Worte fassen. Dich erzählen zu hören hilft jemandem, sich zu entscheiden.</span></p>
+    <div class="prompts" id="prompts" hidden><span class="en">What to say: why you came, what happened on the mat, and what has been different since.</span><span class="nl">Wat je kunt vertellen: waarom je kwam, wat er op de mat gebeurde en wat er sindsdien anders is.</span><span class="de">Was du erzählen kannst: warum du gekommen bist, was auf der Matte passiert ist und was seitdem anders ist.</span></div>
+    <div class="cam rest" id="cam">
       <video id="preview" autoplay muted playsinline></video>
       <div class="timer" id="timer" hidden>0:00</div>
-      <div class="idle" id="idle"><div><b><span class="en">Tap the button to turn on the camera</span><span class="nl">Tik op de knop om de camera aan te zetten</span><span class="de">Tippe auf den Knopf, um die Kamera einzuschalten</span></b><span class="en">It stays with Petra unless you say otherwise.</span><span class="nl">Het blijft bij Petra, tenzij jij iets anders zegt.</span><span class="de">Es bleibt bei Petra, außer du sagst etwas anderes.</span></div></div>
+      <button class="idle" id="idle" type="button"><span class="dot" aria-hidden="true"></span><b><span class="en">Tap here to record your video</span><span class="nl">Tik hier om je video op te nemen</span><span class="de">Tippe hier, um dein Video aufzunehmen</span></b><span class="en">About a minute, as if telling a friend. It stays with Petra unless you say otherwise.</span><span class="nl">Ongeveer een minuut, alsof je het aan een vriend(in) vertelt. Het blijft bij Petra, tenzij jij iets anders zegt.</span><span class="de">Etwa eine Minute, als würdest du es einer Freundin erzählen. Es bleibt bei Petra, außer du sagst etwas anderes.</span></button>
     </div>
-    <div class="camrow"><button class="rec" id="recbtn" type="button" aria-label="Record"></button></div>
+    <div class="camrow" id="recrow" hidden><button class="recbig" id="recbtn" type="button"><i aria-hidden="true"></i><span id="reclabel"></span></button></div>
     <p class="tiny" id="camnote" style="text-align:center;margin-top:10px"></p>
     <div class="camrow" id="afterrec" hidden>
       <button class="btn quiet" type="button" id="redo"><span class="en">Record again</span><span class="nl">Opnieuw opnemen</span><span class="de">Noch einmal aufnehmen</span></button>
       <button class="btn" type="button" data-next><span class="en">Keep this one</span><span class="nl">Deze houden</span><span class="de">Dieses behalten</span></button>
     </div>
-    <div class="camrow" id="uploadrow" style="margin-top:6px">
-      <label class="linkbtn" for="file"><span class="en">Or choose a video from your phone</span><span class="nl">Of kies een video van je telefoon</span><span class="de">Oder wähle ein Video von deinem Handy</span></label>
+    <!-- Only shown when this browser cannot record, or the camera was refused. -->
+    <div class="camrow" id="uploadrow" style="margin-top:6px" hidden>
+      <label class="btn quiet block" for="file"><span class="en">Choose a video from your phone</span><span class="nl">Kies een video van je telefoon</span><span class="de">Wähle ein Video von deinem Handy</span></label>
       <input id="file" type="file" accept="video/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
     </div>
     <p class="picked" id="picked" hidden></p>
-    <div class="nav"><button class="btn ghost" type="button" data-prev><span class="en">Back</span><span class="nl">Terug</span><span class="de">Zurück</span></button><button class="btn" type="button" data-next id="skipvid"><span class="en">Skip the video</span><span class="nl">Video overslaan</span><span class="de">Video überspringen</span></button></div>
+    <div class="nav"><button class="btn ghost" type="button" data-prev><span class="en">Back</span><span class="nl">Terug</span><span class="de">Zurück</span></button><button class="btn ghost" type="button" data-next id="skipvid"><span class="en">Skip the video</span><span class="nl">Video overslaan</span><span class="de">Video überspringen</span></button></div>
   </section>
 
   <!-- 6 Permission, name, send -->
@@ -297,6 +306,7 @@
     document.title = t('A small favour', 'Een kleine gunst', 'Eine kleine Bitte') + ' · LEAP with Petra';
     document.querySelectorAll('[data-ph-en]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l) || ''; });
     try { localStorage.setItem('petra-voices-lang', l); } catch (e) {}
+    paintRec();
   }
   var saved = null; try { saved = localStorage.getItem('petra-voices-lang'); } catch (e) {}
   var q = /[?&]lang=(en|nl|de)/.exec(location.search);
@@ -314,19 +324,30 @@
     return '';
   }
   function canRecord() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+  function paintRec() {
+    var on = !!(rec && rec.state === 'recording');
+    $('reclabel').textContent = on ? t('Stop recording', 'Opname stoppen', 'Aufnahme stoppen') : t('Start recording', 'Opname starten', 'Aufnahme starten');
+  }
+  /* Rest view: one big card to press. The red button and the prompts appear once the camera is on. */
+  function resetIdle() {
+    $('cam').classList.add('rest'); $('cam').hidden = !canRecord(); $('idle').hidden = false;
+    $('recrow').hidden = true; $('prompts').hidden = true; $('timer').hidden = true; $('recbtn').classList.remove('on');
+    $('uploadrow').hidden = canRecord();
+  }
+  resetIdle();
   if (!canRecord()) {
-    $('cam').hidden = true; $('recbtn').parentNode.hidden = true;
     $('camnote').textContent = t('This browser cannot record here. Choose a video from your phone, or skip this step.', 'Deze browser kan hier niet opnemen. Kies een video van je telefoon of sla deze stap over.', 'Dieser Browser kann hier nicht aufnehmen. Wähle ein Video von deinem Handy oder überspringe diesen Schritt.');
   }
   function startCamera() {
     return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }, audio: true }).then(function (s) {
       stream = s; preview.srcObject = s; preview.muted = true; preview.classList.remove('play'); preview.controls = false; preview.play(); $('idle').hidden = true;
-    }).catch(function () { $('camnote').textContent = t('No camera access. You can choose a video from your phone instead, or skip.', 'Geen toegang tot de camera. Je kunt een video van je telefoon kiezen of overslaan.', 'Kein Zugriff auf die Kamera. Du kannst ein Video von deinem Handy wählen oder überspringen.'); throw new Error('nocam'); });
+    }).catch(function () { $('camnote').textContent = t('No camera access. You can choose a video from your phone instead, or skip.', 'Geen toegang tot de camera. Je kunt een video van je telefoon kiezen of overslaan.', 'Kein Zugriff auf die Kamera. Du kannst ein Video von deinem Handy wählen oder überspringen.'); $('uploadrow').hidden = false; throw new Error('nocam'); });
   }
   function stopCamera() {
     if (rec && rec.state === 'recording') { rec.stop(); }
     if (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); stream = null; }
     if (timerId) { clearInterval(timerId); timerId = null; }
+    if (!state.video) { resetIdle(); $('camnote').textContent = canRecord() ? '' : $('camnote').textContent; }
   }
   function showKept(label) {
     $('afterrec').hidden = false; $('skipvid').hidden = true; $('uploadrow').hidden = true; $('picked').hidden = true;
@@ -343,25 +364,33 @@
       state.video = blob; state.videoSource = 'recorded';
       if (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); stream = null; }
       preview.srcObject = null; preview.src = URL.createObjectURL(blob); preview.muted = false; preview.controls = true; preview.classList.add('play'); preview.play();
-      $('recbtn').parentNode.hidden = true; $('timer').hidden = true;
+      $('cam').classList.remove('rest'); $('idle').hidden = true; $('recrow').hidden = true; $('timer').hidden = true; $('prompts').hidden = true;
       showKept(t('Have a look. If you like it, keep this one.', 'Kijk even. Als je het goed vindt, houd je deze.', 'Schau es dir an. Wenn es dir gefällt, behalte dieses.'));
     };
     rec.start(250);
     state.seconds = 0; $('timer').hidden = false; $('timer').textContent = fmt(0);
-    $('recbtn').classList.add('on');
+    $('recbtn').classList.add('on'); paintRec();
     timerId = setInterval(function () { state.seconds++; $('timer').textContent = fmt(state.seconds) + ' / ' + fmt(MAX_SECONDS); if (state.seconds >= MAX_SECONDS) { stopRec(); } }, 1000);
     $('camnote').textContent = t('Recording. Tap again to stop.', 'Aan het opnemen. Tik nog een keer om te stoppen.', 'Aufnahme läuft. Tippe noch einmal, um zu stoppen.');
   }
-  function stopRec() { if (timerId) { clearInterval(timerId); timerId = null; } $('recbtn').classList.remove('on'); if (rec && rec.state === 'recording') { rec.stop(); } }
+  function stopRec() { if (timerId) { clearInterval(timerId); timerId = null; } $('recbtn').classList.remove('on'); if (rec && rec.state === 'recording') { rec.stop(); } paintRec(); }
+  function turnOn() {
+    startCamera().then(function () {
+      $('cam').classList.remove('rest'); $('recrow').hidden = false; $('prompts').hidden = false; paintRec();
+      $('camnote').textContent = t('Camera on. Press the red button when you are ready.', 'Camera aan. Druk op de rode knop als je klaar bent.', 'Kamera an. Drücke den roten Knopf, wenn du bereit bist.');
+      try { $('recrow').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    }).catch(function () {});
+  }
+  $('idle').addEventListener('click', turnOn);
   $('recbtn').addEventListener('click', function () {
     if (rec && rec.state === 'recording') { stopRec(); return; }
-    if (!stream) { startCamera().then(function () { $('camnote').textContent = t('Camera on. Tap to start recording.', 'Camera aan. Tik om de opname te starten.', 'Kamera an. Tippe, um die Aufnahme zu starten.'); }).catch(function () {}); return; }
+    if (!stream) { turnOn(); return; }
     startRec();
   });
   $('redo').addEventListener('click', function () {
-    state.video = null; state.videoSource = ''; preview.controls = false; preview.src = ''; preview.classList.remove('play');
-    $('recbtn').parentNode.hidden = !canRecord(); $('afterrec').hidden = true; $('skipvid').hidden = false; $('uploadrow').hidden = false;
-    $('idle').hidden = false; $('cam').hidden = !canRecord(); $('camnote').textContent = ''; $('picked').hidden = true; $('file').value = '';
+    state.video = null; state.videoSource = ''; preview.controls = false; preview.removeAttribute('src'); preview.load(); preview.classList.remove('play');
+    $('afterrec').hidden = true; $('skipvid').hidden = false; $('camnote').textContent = ''; $('picked').hidden = true; $('file').value = '';
+    resetIdle();
   });
   /* Upload from the camera roll: the fallback for any browser that will not record. */
   $('file').addEventListener('change', function () {
@@ -375,7 +404,7 @@
     stopCamera();
     state.video = f; state.videoType = f.type || ''; state.seconds = 0; state.videoSource = 'uploaded';
     preview.srcObject = null; preview.src = URL.createObjectURL(f); preview.muted = false; preview.controls = true; preview.classList.add('play'); $('idle').hidden = true;
-    $('cam').hidden = false; $('recbtn').parentNode.hidden = true;
+    $('cam').hidden = false; $('cam').classList.remove('rest'); $('recrow').hidden = true;
     $('picked').classList.remove('bad');
     showKept(t('Video chosen: ', 'Video gekozen: ', 'Video gewählt: ') + f.name);
   });
