@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For your group · LEAP with Petra</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="For your group, Petra">
+<meta property="og:description" content="Answer one small question out loud. It comes back as a message for your WhatsApp group.">
+<meta name="description" content="Answer one small question out loud. It comes back as a message for your WhatsApp group.">
+<meta name="theme-color" content="#F8F1E7">
+<meta name="color-scheme" content="light only">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💫</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Petra, 11 Dec 2026. Her WhatsApp group of past guests only hears from her when a session
+     is coming, and she does not know what else to say. Here she answers small questions by
+     voice or by typing. Adam and Brigitte turn each answer into a short message she can post.
+     Leaflet colours (taupe and cream), light only.
+     Each answer is its own row in intake_responses, slug "petra-talks". Voice goes to the
+     private bucket "petra-testimonials" under petra-talks/. That bucket only takes video
+     types, so the audio is sent in the same webm or mp4 container with a video label. */
+  :root {
+    --shell: #F8F1E7; --petal: #EFE3D4; --blush: #D9C3AE; --mocha: #7D5F4F; --deep: #5A4337;
+    --ink: #43362E; --soft: #5E4F45; --white: #FFFDF9; --saffron: #B9832B; --rec: #B82D26; --leaf: #5F6B4A;
+    --head: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--shell); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+  h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; text-wrap: balance; color: var(--deep); }
+  p { margin: 0 0 12px; }
+
+  /* Hero: an arch, like the photo frames on her leaflet, with rays rising behind it. */
+  .hero { position: relative; margin: 18px 0 26px; padding: 54px 24px 30px; text-align: center; background: linear-gradient(180deg, #E9D8C5 0%, var(--petal) 55%, var(--white) 100%); border-radius: 300px 300px 28px 28px; overflow: hidden; }
+  .hero svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero > * { position: relative; }
+  .eyebrow { font: 600 12.5px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--mocha); margin: 0 0 14px; }
+  h1 { font-size: clamp(36px, 10vw, 50px); line-height: 1.04; }
+  h1 em { font-style: italic; color: var(--mocha); }
+  .lede { margin: 16px auto 0; max-width: 30em; color: var(--ink); }
+  .small { font-size: 15px; color: var(--soft); }
+
+  .how { display: grid; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; counter-reset: s; }
+  .how li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; background: var(--white); border: 1px solid var(--blush); border-radius: 18px; padding: 12px 16px; }
+  .how li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--mocha); color: var(--white); font: 400 22px var(--head); }
+
+  .eg { margin: 0 0 34px; background: #E7DCCB; border-radius: 22px; padding: 18px 16px 16px; }
+  .eg h2 { font-size: 26px; margin-bottom: 4px; }
+  .bubble { position: relative; margin: 14px 0 10px 0; margin-right: 26px; background: var(--white); border-radius: 4px 18px 18px 18px; padding: 12px 14px 22px; font-size: 16px; line-height: 1.5; color: var(--ink); box-shadow: 0 2px 6px rgba(90, 67, 55, .12); }
+  .bubble b { display: block; color: var(--leaf); font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .bubble time { position: absolute; right: 12px; bottom: 6px; font-size: 12px; color: var(--soft); }
+
+  .qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+  .qhead h2 { font-size: clamp(30px, 8vw, 38px); }
+  .count { font: 600 14px var(--body); color: var(--mocha); white-space: nowrap; }
+
+  details.q { background: var(--white); border: 1px solid var(--blush); border-radius: 22px; margin-bottom: 12px; overflow: hidden; }
+  details.q[open] { box-shadow: 0 14px 30px rgba(90, 67, 55, .12); border-color: var(--mocha); }
+  details.q summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 38px 1fr 26px; gap: 12px; align-items: center; padding: 16px 16px; min-height: 64px; }
+  details.q summary::-webkit-details-marker { display: none; }
+  details.q summary:focus-visible, .rec:focus-visible, .btn:focus-visible, textarea:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+  .num { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--petal); color: var(--deep); font: 400 21px var(--head); }
+  .qt { font: 400 22px/1.2 var(--head); color: var(--deep); }
+  .chev { width: 12px; height: 12px; border-right: 2px solid var(--mocha); border-bottom: 2px solid var(--mocha); transform: rotate(45deg); justify-self: center; transition: transform .2s; }
+  details.q[open] .chev { transform: rotate(-135deg); }
+  details.q.sent .num { background: var(--leaf); color: var(--white); font: 600 18px var(--body); }
+  details.q.sent .chev { display: none; }
+  .qb { padding: 0 16px 18px; }
+  .hint { color: var(--soft); font-size: 15.5px; margin: 0 0 14px; }
+
+  .rec { width: 100%; min-height: 68px; border: 0; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font: 600 19px var(--body); background: var(--rec); color: #fff; box-shadow: 0 8px 20px rgba(184, 45, 38, .28); }
+  .rec i { width: 20px; height: 20px; border-radius: 50%; background: #fff; flex: none; }
+  .rec.on { background: var(--white); color: var(--rec); box-shadow: inset 0 0 0 3px var(--rec); }
+  .rec.on i { border-radius: 4px; background: var(--rec); animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  .kept { display: grid; gap: 10px; margin-top: 4px; }
+  .kept audio { width: 100%; }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: 14px; margin: 16px 0 10px; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--blush); }
+  textarea { width: 100%; min-height: 96px; resize: vertical; font: 400 17px/1.5 var(--body); color: var(--ink); background: var(--shell); border: 1.5px solid var(--blush); border-radius: 16px; padding: 13px 15px; }
+  textarea::placeholder { color: #75665B; opacity: 1; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 14px; border: 0; border-radius: 999px; cursor: pointer; font: 600 17px var(--body); background: var(--deep); color: var(--white); }
+  .btn[disabled] { opacity: .4; cursor: default; }
+  .btn.quiet { background: var(--petal); color: var(--deep); margin-top: 0; min-height: 46px; }
+  .note { font-size: 14.5px; color: var(--soft); text-align: center; margin: 10px 0 0; min-height: 1.4em; }
+  .note.bad { color: var(--rec); }
+  .thanks { display: grid; gap: 4px; text-align: center; padding: 8px 4px 4px; }
+  .thanks b { font: 400 26px var(--head); color: var(--deep); }
+  .foot { text-align: center; margin-top: 30px; color: var(--soft); font-size: 15px; }
+  .foot b { display: block; font: 400 24px var(--head); color: var(--deep); margin-bottom: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g stroke="#FFFDF9" stroke-width="1.4" opacity=".7" fill="none">
+        <path d="M300 430 L40 0"/><path d="M300 430 L150 0"/><path d="M300 430 L240 0"/><path d="M300 430 L300 0"/><path d="M300 430 L360 0"/><path d="M300 430 L450 0"/><path d="M300 430 L560 0"/>
+      </g>
+      <g stroke="#7D5F4F" stroke-width="1" opacity=".16" fill="none">
+        <path d="M-20 330 C120 280 210 360 320 320 S520 270 620 320"/><path d="M-20 360 C130 310 220 390 330 350 S530 300 620 350"/><path d="M-20 390 C140 340 230 420 340 380 S540 330 620 380"/>
+      </g>
+    </svg>
+    <p class="eyebrow">For your group, Petra</p>
+    <h1>Talk for a minute. <em>Your group gets a message worth reading.</em></h1>
+    <p class="lede">The people in your WhatsApp group have already been on your mat. Right now they hear from you when a session is coming. Pick one small question below and answer it out loud, the way you would tell a friend. Typing works too.</p>
+    <p class="small" style="margin-top:12px">Dutch or English, both are fine. One answer makes one message. Do one today and leave the rest.</p>
+  </header>
+
+  <ol class="how">
+    <li>You answer one question, by voice or by typing.</li>
+    <li>We write it up as a short message in your own words.</li>
+    <li>You read it, change what you like, and post it in your group.</li>
+  </ol>
+
+  <section class="eg" aria-label="Example of what comes back">
+    <h2>What comes back to you</h2>
+    <p class="small">An example we wrote to show the shape. Yours will be made from what you say.</p>
+    <div class="bubble"><b>Petra</b>Good morning everyone 🌿 A few of you asked me what to do in the days after a session. My answer is to do a little less. Take a walk without your phone and write down one thing you notice. Then tell me, I love reading it. Love, Petra<time>09:12</time></div>
+  </section>
+
+  <div class="qhead"><h2>Pick a question</h2><span class="count" id="count"></span></div>
+  <div id="list"></div>
+
+  <p class="foot"><b>Thank you, Petra.</b>Each answer comes to Adam and Brigitte only. Nothing goes to your group until you post it yourself.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SUPABASE_URL = "https://mfyykvrwukchowlxywnz.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_kT-2p3JgFG22wh4cff5jwg_5Zrnd_Ti";
+  var SLUG = "petra-talks";
+  var BUCKET = "petra-testimonials";
+  var MAX_SECONDS = 180;
+
+  /* Questions that give past guests something useful, with no session to sell.
+     "after" comes first: most of the process happens in daily life between sessions. */
+  var QS = [
+    { id: "after",   q: "Someone had a session with you last week. What would you tell them about the days after?", hint: "What they might notice, and what to be kind to themselves about." },
+    { id: "body",    q: "What is one small thing you do most days to come back into your body?", hint: "Something they could try tomorrow morning." },
+    { id: "song",    q: "Which song makes you move right now?", hint: "Name the song and say what it does to you." },
+    { id: "asked",   q: "What do guests ask you most after a session, and what do you answer?", hint: "The question you have heard many times." },
+    { id: "card",    q: "Pull one card from your deck. Which one came, and what does it say to you this week?", hint: "Hold it up if you like, we can ask you for a photo later." },
+    { id: "nothing", q: "When someone says nothing happened in their session, what do you tell them?", hint: "Your honest answer, the way you say it in the room." },
+    { id: "food",    q: "What are you cooking these days that makes you feel good?", hint: "One dish is enough. How you make it, roughly." },
+    { id: "moment",  q: "A moment from a recent session that stayed with you.", hint: "No names. What you saw, and what it reminded you of." },
+    { id: "own",     q: "Something else that is on your mind this week.", hint: "Anything you would like your group to hear from you." }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag), k;
+    for (k in (attrs || {})) { if (k === 'text') { e.textContent = attrs[k]; } else { e.setAttribute(k, attrs[k]); } }
+    (kids || []).forEach(function (c) { e.appendChild(c); });
+    return e;
+  }
+  function fmt(s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+
+  var sent = [];
+  try { sent = JSON.parse(localStorage.getItem('petra-talks-sent') || '[]'); } catch (e) { sent = []; }
+  function paintCount() { $('count').textContent = sent.length ? sent.length + ' of ' + QS.length + ' sent' : ''; }
+
+  /* ---------- Voice: one recording at a time ---------- */
+  var live = null; /* { card, stream, rec, chunks, timerId } */
+  function canRecord() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+  function mime() {
+    var c = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'];
+    for (var i = 0; i < c.length; i++) { if (MediaRecorder.isTypeSupported(c[i])) { return c[i]; } }
+    return '';
+  }
+  function stopLive() {
+    if (!live) { return; }
+    if (live.timerId) { clearInterval(live.timerId); }
+    if (live.rec && live.rec.state === 'recording') { live.rec.stop(); }
+  }
+
+  function build(q, i) {
+    var st = { blob: null, type: '', seconds: 0 };
+    var isSent = sent.indexOf(q.id) !== -1;
+    var num = h('span', { class: 'num', text: isSent ? '✓' : String(i + 1) });
+    var card = h('details', { class: 'q' + (isSent ? ' sent' : '') }, [
+      h('summary', {}, [num, h('span', { class: 'qt', text: q.q }), h('span', { class: 'chev', 'aria-hidden': 'true' })])
+    ]);
+    var body = h('div', { class: 'qb' });
+    card.appendChild(body);
+
+    function showThanks() {
+      body.innerHTML = '';
+      body.appendChild(h('div', { class: 'thanks' }, [h('b', { text: 'Sent. Thank you.' }), h('span', { class: 'small', text: 'We will write it up and send it back to you.' })]));
+    }
+    if (isSent) { showThanks(); return card; }
+
+    var label = h('span', { text: 'Record your answer' });
+    var recBtn = h('button', { class: 'rec', type: 'button' }, [h('i', { 'aria-hidden': 'true' }), label]);
+    var audio = h('audio', { controls: '' });
+    var redo = h('button', { class: 'btn quiet', type: 'button', text: 'Record again' });
+    var kept = h('div', { class: 'kept', hidden: '' }, [audio, redo]);
+    var ta = h('textarea', { placeholder: 'Type it here, the way you talk.', 'aria-label': 'Type your answer' });
+    var send = h('button', { class: 'btn', type: 'button', disabled: '', text: 'Send this answer' });
+    var note = h('p', { class: 'note', 'aria-live': 'polite' });
+    body.appendChild(h('p', { class: 'hint', text: q.hint }));
+    body.appendChild(recBtn); body.appendChild(kept);
+    body.appendChild(h('div', { class: 'or', text: 'or' }));
+    body.appendChild(ta); body.appendChild(send); body.appendChild(note);
+
+    if (!canRecord()) { recBtn.hidden = true; body.querySelector('.or').hidden = true; note.textContent = 'This browser cannot record here. Type it, or send Adam a voice note on WhatsApp.'; }
+    function ready() { send.disabled = !(st.blob || ta.value.trim()); }
+    ta.addEventListener('input', ready);
+
+    function start() {
+      stopLive();
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        st.type = mime();
+        var rec = new MediaRecorder(stream, st.type ? { mimeType: st.type, audioBitsPerSecond: 64000 } : undefined);
+        var me = live = { card: card, stream: stream, rec: rec, chunks: [], timerId: null };
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) { me.chunks.push(e.data); } };
+        rec.onstop = function () {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          if (me.timerId) { clearInterval(me.timerId); }
+          st.blob = new Blob(me.chunks, { type: st.type || rec.mimeType || 'audio/webm' });
+          audio.src = URL.createObjectURL(st.blob);
+          recBtn.classList.remove('on'); recBtn.hidden = true; kept.hidden = false;
+          note.classList.remove('bad'); note.textContent = 'Have a listen. If you are happy, press send.';
+          if (live === me) { live = null; }
+          ready();
+        };
+        rec.start(250);
+        st.seconds = 0; recBtn.classList.add('on'); label.textContent = 'Stop  0:00';
+        note.classList.remove('bad'); note.textContent = 'Recording. Talk as long as you like, up to three minutes.';
+        me.timerId = setInterval(function () { st.seconds++; label.textContent = 'Stop  ' + fmt(st.seconds); if (st.seconds >= MAX_SECONDS) { stopLive(); } }, 1000);
+      }).catch(function () {
+        note.classList.add('bad'); note.textContent = 'No microphone access. You can type it, or send Adam a voice note on WhatsApp.';
+      });
+    }
+    recBtn.addEventListener('click', function () { if (live && live.card === card && live.rec.state === 'recording') { stopLive(); } else { start(); } });
+    redo.addEventListener('click', function () { st.blob = null; st.seconds = 0; audio.removeAttribute('src'); audio.load(); kept.hidden = true; recBtn.hidden = false; label.textContent = 'Record your answer'; note.textContent = ''; ready(); });
+    card.addEventListener('toggle', function () { if (!card.open && live && live.card === card) { stopLive(); } });
+
+    function upload(code) {
+      if (!st.blob) { return Promise.resolve({ path: '', failed: false }); }
+      var mp4 = (st.blob.type || '').indexOf('mp4') !== -1;
+      var ct = mp4 ? 'video/mp4' : 'video/webm';
+      var path = 'petra-talks/' + code + '-' + q.id + (mp4 ? '.mp4' : '.webm');
+      return fetch(SUPABASE_URL + '/storage/v1/object/' + BUCKET + '/' + path, {
+        method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': ct, 'x-upsert': 'false' },
+        body: new Blob([st.blob], { type: ct })
+      }).then(function (r) { if (!r.ok) { throw new Error('upload ' + r.status); } return { path: path, failed: false }; })
+        .catch(function () { return { path: '', failed: true }; });
+    }
+    send.addEventListener('click', function () {
+      if (send.disabled) { return; }
+      var text = ta.value.trim(), code = 'TALK-' + Date.now().toString(36).toUpperCase().slice(-5);
+      send.disabled = true; note.classList.remove('bad'); note.textContent = st.blob ? 'Sending your voice. One moment.' : 'One moment.';
+      upload(code).then(function (up) {
+        if (up.failed && !text) { throw new Error('voice'); }
+        var answers = {
+          code:     { n: 0, question: 'Code', answer: code, type: 'text' },
+          topic:    { n: 1, question: 'Question', answer: q.q, type: 'text' },
+          text:     { n: 2, question: 'Typed answer', answer: text, type: 'text' },
+          voice:    { n: 3, question: 'Voice path in bucket ' + BUCKET, answer: up.path, type: 'text' },
+          seconds:  { n: 4, question: 'Voice length', answer: st.blob ? st.seconds : 0, type: 'number', unit: 's' },
+          voiceFailed: { n: 5, question: 'Voice upload failed', answer: up.failed, type: 'one' }
+        };
+        return fetch(SUPABASE_URL + '/rest/v1/intake_responses', {
+          method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ prospect_slug: SLUG, prospect_name: 'Petra', business: 'LEAP with Petra · group message · ' + q.id + ' · ' + code, properties_target: null, answers: answers, worst_hour: text || (up.path ? 'Voice message, ' + fmt(st.seconds) : null), source: 'web' })
+        }).then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } return up; });
+      }).then(function (up) {
+        sent.push(q.id); try { localStorage.setItem('petra-talks-sent', JSON.stringify(sent)); } catch (e) {}
+        card.classList.add('sent'); num.textContent = '✓'; showThanks(); paintCount();
+        if (up.failed) { body.appendChild(h('p', { class: 'note bad', text: 'Your typed words arrived. The voice part did not upload, so please send it to Adam on WhatsApp.' })); }
+      }).catch(function (err) {
+        send.disabled = false; note.classList.add('bad');
+        note.textContent = err && err.message === 'voice' ? 'The voice did not upload. Try once more, or send it to Adam as a WhatsApp voice note.' : 'That did not go through. Please try again in a moment.';
+      });
+    });
+    return card;
+  }
+
+  var list = $('list'), first = true;
+  QS.forEach(function (q, i) {
+    var c = build(q, i);
+    if (first && !c.classList.contains('sent')) { c.open = true; first = false; }
+    list.appendChild(c);
+  });
+  paintCount();
+})();
+</script>
+</body>
+</html>
