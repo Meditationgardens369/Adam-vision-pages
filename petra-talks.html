@@ -55,6 +55,9 @@
   .eg h2 { font-size: 26px; margin-bottom: 4px; }
   .bubble { position: relative; margin: 14px 0 10px 0; margin-right: 26px; background: var(--white); border-radius: 4px 18px 18px 18px; padding: 12px 14px 22px; font-size: 16px; line-height: 1.5; color: var(--ink); box-shadow: 0 2px 6px rgba(90, 67, 55, .12); }
   .bubble b { display: block; color: var(--leaf); font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .bubble .para { display: block; margin-bottom: 10px; }
+  .eglabel { font: 600 12.5px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--mocha); margin: 16px 0 0; }
+  .eglabel + .bubble { margin-top: 8px; }
   .bubble time { position: absolute; right: 12px; bottom: 6px; font-size: 12px; color: var(--soft); }
 
   .qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
@@ -124,8 +127,11 @@
 
   <section class="eg" aria-label="Example of what comes back">
     <h2>What comes back to you</h2>
-    <p class="small">An example we wrote to show the shape. Yours will be made from what you say.</p>
+    <p class="small">Two examples we wrote to show the shape. Yours will be made from what you say.</p>
+    <p class="eglabel">A short one</p>
     <div class="bubble"><b>Petra</b>Good morning everyone 🌿 A few of you asked me what to do in the days after a session. My answer is to do a little less. Take a walk without your phone and write down one thing you notice. Then tell me, I love reading it. Love, Petra<time>09:12</time></div>
+    <p class="eglabel">A longer one, with a story</p>
+    <div class="bubble"><b>Petra</b><span class="para">Someone said to me after a session last month: "Petra, I think nothing happened." I hear this more often than you would guess, so I want to say something about it here.</span><span class="para">Some sessions are loud. The body moves and there are tears. Other sessions are quiet, and you lie there wondering if you are doing it wrong. You are not doing it wrong. I have had both kinds myself.</span><span class="para">What I notice is that the quiet ones often show up later. A conversation goes differently than it used to. Or you wake up before the alarm and feel fine about it.</span><span class="para">So if your last session felt like nothing, tell me how your week has been since. I am curious 🤍</span><span class="para">Love, Petra</span><time>18:40</time></div>
   </section>
 
   <div class="qhead"><h2>Pick a question</h2><span class="count" id="count"></span></div>
@@ -146,7 +152,12 @@
   /* Questions that give past guests something useful, with no session to sell.
      "after" comes first: most of the process happens in daily life between sessions. */
   var QS = [
-    { id: "after",   q: "Someone had a session with you last week. What would you tell them about the days after?", hint: "What they might notice, and what to be kind to themselves about." },
+    { id: "why",     q: "Why did you start with LEAP?", hint: "What was going on in your life, and what made you say yes to it." },
+    { id: "first",   q: "Your own first session. What happened on the mat?", hint: "What you expected, and what you got." },
+    { id: "mine",    q: "What has LEAP changed in your own life since?", hint: "One real change is better than a list." },
+    { id: "story",   q: "Someone who changed in front of your eyes. What did you see?", hint: "No names. How they walked in the first time, and how they are now." },
+    { id: "series",  q: "What is different for someone who comes back a few times?", hint: "What you notice between a first session and a fourth." },
+    { id: "after",  q: "Someone had a session with you last week. What would you tell them about the days after?", hint: "What they might notice, and what to be kind to themselves about." },
     { id: "body",    q: "What is one small thing you do most days to come back into your body?", hint: "Something they could try tomorrow morning." },
     { id: "song",    q: "Which song makes you move right now?", hint: "Name the song and say what it does to you." },
     { id: "asked",   q: "What do guests ask you most after a session, and what do you answer?", hint: "The question you have heard many times." },
