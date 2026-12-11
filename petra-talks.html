@@ -76,6 +76,18 @@
   details.q.sent .num { background: var(--leaf); color: var(--white); font: 600 18px var(--body); }
   details.q.sent .chev { display: none; }
   .qb { padding: 0 16px 18px; }
+  /* One question on screen at a time. Four themes choose which pile it comes from. */
+  .qhead { display: block; }
+  .qhead .count { display: block; margin-top: 4px; }
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px; }
+  .themes button { min-height: 58px; padding: 10px 12px; border-radius: 18px; border: 1.5px solid var(--blush); background: var(--white); color: var(--deep); font: 400 21px/1.1 var(--head); cursor: pointer; }
+  .themes button[aria-pressed="true"] { background: var(--mocha); border-color: var(--mocha); color: var(--white); }
+  .themes button:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+  details.q summary { display: block; cursor: default; padding: 22px 18px 8px; min-height: 0; }
+  details.q .num, details.q .chev { display: none; }
+  details.q.sent .num { display: inline-grid; margin-bottom: 10px; }
+  details.q .qt { display: block; font-size: 28px; line-height: 1.14; }
+  .more { display: grid; gap: 8px; justify-items: center; margin-top: 4px; }
   .hint { color: var(--soft); font-size: 15.5px; margin: 0 0 14px; }
 
   .rec { width: 100%; min-height: 68px; border: 0; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font: 600 19px var(--body); background: var(--rec); color: #fff; box-shadow: 0 8px 20px rgba(184, 45, 38, .28); }
@@ -115,7 +127,7 @@
     </svg>
     <p class="eyebrow">For your group, Petra</p>
     <h1>Talk for a minute. <em>Your group gets a message worth reading.</em></h1>
-    <p class="lede">The people in your WhatsApp group have already been on your mat. Right now they hear from you when a session is coming. Pick one small question below and answer it out loud, the way you would tell a friend. Typing works too.</p>
+    <p class="lede">The people in your WhatsApp group have already been on your mat. Right now they hear from you when a session is coming. Pick a theme below and answer one small question out loud, the way you would tell a friend. Typing works too.</p>
     <p class="small" style="margin-top:12px">Dutch or English, both are fine. One answer makes one message. Do one today and leave the rest.</p>
   </header>
 
@@ -134,8 +146,10 @@
     <div class="bubble"><b>Petra</b><span class="para">Someone said to me after a session last month: "Petra, I think nothing happened." I hear this more often than you would guess, so I want to say something about it here.</span><span class="para">Some sessions are loud. The body moves and there are tears. Other sessions are quiet, and you lie there wondering if you are doing it wrong. You are not doing it wrong. I have had both kinds myself.</span><span class="para">What I notice is that the quiet ones often show up later. A conversation goes differently than it used to. Or you wake up before the alarm and feel fine about it.</span><span class="para">So if your last session felt like nothing, tell me how your week has been since. I am curious 🤍</span><span class="para">Love, Petra</span><time>18:40</time></div>
   </section>
 
-  <div class="qhead"><h2>Pick a question</h2><span class="count" id="count"></span></div>
+  <div class="qhead"><h2>What do you feel like talking about?</h2><span class="count" id="count"></span></div>
+  <div class="themes" id="themes" role="group" aria-label="Themes"></div>
   <div id="list"></div>
+  <div class="more"><button class="btn quiet" type="button" id="another">Show me another question</button><span class="small" id="pos"></span></div>
 
   <p class="foot"><b>Thank you, Petra.</b>Each answer comes to Adam and Brigitte only. Nothing goes to your group until you post it yourself.</p>
 </div>
@@ -298,12 +312,36 @@
     return card;
   }
 
-  var list = $('list'), first = true;
+  var THEMES = [
+    { name: 'Your story',       ids: ['why', 'first', 'mine'] },
+    { name: 'From the room',    ids: ['story', 'series', 'asked', 'nothing', 'moment'] },
+    { name: 'Between sessions', ids: ['after', 'body', 'card'] },
+    { name: 'Everyday you',     ids: ['song', 'food', 'own'] }
+  ];
+  var list = $('list'), cards = {}, cur = { t: 0, i: 0 };
   QS.forEach(function (q, i) {
     var c = build(q, i);
-    if (first && !c.classList.contains('sent')) { c.open = true; first = false; }
-    list.appendChild(c);
+    c.open = true; c.hidden = true;
+    c.querySelector('summary').addEventListener('click', function (ev) { ev.preventDefault(); });
+    cards[q.id] = c; list.appendChild(c);
   });
+  function show() {
+    stopLive();
+    var th = THEMES[cur.t], k;
+    for (k in cards) { cards[k].hidden = true; }
+    cards[th.ids[cur.i]].hidden = false;
+    $('pos').textContent = 'Question ' + (cur.i + 1) + ' of ' + th.ids.length + ' in ' + th.name;
+    Array.prototype.forEach.call($('themes').children, function (b, n) { b.setAttribute('aria-pressed', String(n === cur.t)); });
+  }
+  /* Opening a theme lands on its first question that has not been sent yet. */
+  function firstOpen(t) { var ids = THEMES[t].ids; for (var n = 0; n < ids.length; n++) { if (sent.indexOf(ids[n]) === -1) { return n; } } return 0; }
+  THEMES.forEach(function (th, n) {
+    var b = h('button', { type: 'button', text: th.name });
+    b.addEventListener('click', function () { cur.t = n; cur.i = firstOpen(n); show(); });
+    $('themes').appendChild(b);
+  });
+  $('another').addEventListener('click', function () { cur.i = (cur.i + 1) % THEMES[cur.t].ids.length; show(); });
+  cur.i = firstOpen(0); show();
   paintCount();
 })();
 </script>
