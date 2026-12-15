@@ -82,10 +82,49 @@ em{font-style:italic;color:var(--sage-2)}
 .tile .n small{font-size:.5em;font-weight:600;color:var(--muted)}
 .tile p{margin-top:10px;font-size:.93rem;color:var(--ink-2);line-height:1.4}
 .tile .who{margin-top:14px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--sage-2)}
-.tile .tag{position:absolute;top:14px;right:14px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35em .7em;border-radius:99px;background:var(--clay-soft);color:var(--clay-2)}
+.tile .tag{position:absolute;z-index:5;top:22px;right:22px;transform:translateZ(40px);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35em .7em;border-radius:99px;background:var(--clay-soft);color:var(--clay-2)}
 .tile::after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--sage),var(--sun));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .tile:hover::after{transform:scaleX(1)}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{will-change:transform}
+.tile .tv{height:118px;margin:-8px -6px 18px;border-radius:16px;position:relative;overflow:hidden;transform:translateZ(30px);background:linear-gradient(135deg,var(--sage-soft),oklch(95% .03 85))}
+.tile:nth-child(3) .tv{background:linear-gradient(135deg,var(--clay-soft),oklch(95% .03 85))}
+.tile:nth-child(4) .tv{background:linear-gradient(135deg,oklch(93% .03 240),oklch(96% .02 150))}
+.tile .n,.tile p,.tile .who{transform:translateZ(18px)}
+.tv-cap{position:absolute;left:12px;bottom:8px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-2)}
+.weeks{position:absolute;left:12px;right:12px;top:12px;display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.weeks i{aspect-ratio:1;border-radius:4px;background:oklch(100% 0 0/.75);box-shadow:0 1px 2px oklch(30% .03 60/.08)}
+.weeks i.on{background:var(--sun);box-shadow:0 0 0 2px oklch(83% .11 80/.35),0 4px 10px -2px oklch(70% .11 70/.6);animation:wk 4s var(--d) infinite}
+@keyframes wk{0%,8%{transform:scale(.4);opacity:.3}18%,85%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+.tv-bars{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 14px}
+.bar-row{display:grid;grid-template-columns:46px 1fr 48px;align-items:center;gap:8px;font-size:.72rem;font-weight:700;color:var(--ink-2)}
+.bar-row b{font-size:.74rem;text-align:right}
+.bar{height:16px;border-radius:99px;background:oklch(100% 0 0/.6);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.bar.was i{background:repeating-linear-gradient(135deg,oklch(75% .02 60) 0 6px,oklch(80% .02 60) 6px 12px);animation:fillw 4s var(--ease) infinite}
+.bar.now i{background:var(--sage);width:4%;animation:filln 4s var(--ease) infinite}
+@keyframes fillw{0%{width:0}35%,100%{width:100%}}
+@keyframes filln{0%,40%{width:0}50%,100%{width:5%}}
+.tv-slips{perspective:500px}
+.ms{position:absolute;left:50%;top:50%;width:96px;padding:7px 9px;border-radius:10px;background:#fff;box-shadow:0 10px 20px -10px oklch(30% .04 60/.5);font-size:.7rem;line-height:1.2}
+.ms b{display:block;font-size:.8rem}
+.ms i{font-style:normal;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--clay-2)}
+.ms:nth-child(1){transform:translate(-120%,-62%) rotate(-10deg) translateZ(-10px);animation:bob1 5s ease-in-out infinite}
+.ms:nth-child(2){transform:translate(-50%,-30%) rotate(3deg) translateZ(20px);animation:bob2 5s .6s ease-in-out infinite;z-index:2}
+.ms:nth-child(3){transform:translate(20%,-68%) rotate(11deg);animation:bob3 5s 1.2s ease-in-out infinite}
+@keyframes bob1{50%{transform:translate(-120%,-72%) rotate(-12deg) translateZ(-10px)}}
+@keyframes bob2{50%{transform:translate(-50%,-42%) rotate(1deg) translateZ(20px)}}
+@keyframes bob3{50%{transform:translate(20%,-78%) rotate(13deg)}}
+.tv-watch svg{position:absolute;left:14px;top:50%;width:84px;height:84px;transform:translateY(-50%)}
+.tv-watch .sweep{animation:sweep 4.5s linear infinite}
+@keyframes sweep{0%{stroke-dashoffset:170}55%,100%{stroke-dashoffset:22}}
+.tv-watch .env,.tv-watch .rep{position:absolute;left:112px;top:50%;font-size:.75rem;font-weight:600;border-radius:12px;background:#fff;box-shadow:0 6px 14px -8px oklch(30% .03 60/.45);padding:7px 10px}
+.tv-watch .env{transform:translateY(-50%);font-size:1.1rem;animation:envo 4.5s infinite}
+.tv-watch .rep{transform:translateY(-50%);color:var(--sage-2);animation:repo 4.5s infinite;border-bottom-left-radius:4px;white-space:nowrap}
+@keyframes envo{0%,50%{opacity:1;transform:translateY(-50%)}58%,100%{opacity:0;transform:translateY(-90%)}}
+@keyframes repo{0%,55%{opacity:0;transform:translateY(-20%) scale(.9)}65%,95%{opacity:1;transform:translateY(-50%) scale(1)}100%{opacity:0}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+
 @keyframes rise{from{opacity:0;transform:translateY(24px) rotateX(10deg)}}
 
 /* sections */
@@ -285,22 +324,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
     <div class="tiles">
       <a class="tile" href="#rentals" data-cta="tile-rentals">
-        <span class="n">~<span data-count="200">0</span><small> h</small></span>
-        <p>a year back for a holiday rental manager, from owner reports and admin</p>
+        <div class="tv tv-weeks" aria-hidden="true"><div class="weeks"></div><span class="tv-cap">5 working weeks back</span></div>
+        <span class="n">~<span data-count="200">0</span><small> h a year</small></span>
+        <p>back for a holiday rental manager, from owner reports and admin</p>
         <div class="who">Holiday rentals</div>
       </a>
-      <a class="tile" href="#rentals" data-cta="tile-owners">
-        <span class="n">7 <small>of 7</small></span>
-        <p>owners would recommend her, gathered in a few weeks, two on video</p>
-        <div class="who">Owner reviews</div>
+      <a class="tile" href="#rentals" data-cta="tile-accountant">
+        <div class="tv tv-bars" aria-hidden="true">
+          <div class="bar-row"><span>Before</span><div class="bar was"><i></i></div><b>2 days</b></div>
+          <div class="bar-row"><span>Now</span><div class="bar now"><i></i></div><b>2 min</b></div>
+        </div>
+        <span class="n">2 <small>min</small></span>
+        <p>to build the accountant sheet for 12 flats. It took her two full days by hand</p>
+        <div class="who">Holiday rentals</div>
       </a>
       <a class="tile" href="#dental" data-cta="tile-dental">
+        <div class="tv tv-slips" aria-hidden="true"><div class="ms"><b>Implant</b><i>not booked</i></div><div class="ms"><b>Crown</b><i>not booked</i></div><div class="ms"><b>Rehab</b><i>not booked</i></div></div>
         <span class="n">€850k</span>
         <p>of treatment quotes found that nobody had followed up</p>
         <div class="who">Dental clinic</div>
       </a>
       <a class="tile" href="#agent" data-cta="tile-agent">
         <span class="tag">Tested</span>
+        <div class="tv tv-watch" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="#fff" stroke="oklch(86% .018 75)" stroke-width="2"/><circle class="sweep" cx="40" cy="40" r="27" fill="none" stroke="oklch(56% .075 150)" stroke-width="5" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="170" transform="rotate(-90 40 40)"/><rect x="36" y="2" width="8" height="5" rx="2" fill="oklch(70% .02 70)"/></svg>
+          <div class="env">✉</div><div class="rep">Bonjour, oui…</div>
+        </div>
         <span class="n">52<small> s</small></span>
         <p>from a new lead's email to a full reply drafted in their own language</p>
         <div class="who">Estate agent</div>
@@ -409,7 +458,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <h2>Your best clients already love you. <em>Nobody can see it.</em></h2>
         <p class="lead" style="margin-top:18px">A short page your clients open on their phone: a few warm questions, stars, and a video if they like. One link in a message, and the words land with you, ready for your website.</p>
         <div class="counts">
-          <div><b>0 → 7</b><small>owner reviews for the rental manager</small></div>
+          <div><b>0 → 7</b><small>owner reviews collected for the rental manager, where there were none</small></div>
           <div><b>2</b><small>owners said it on video</small></div>
           <div><b>1</b><small>link, sent in a message</small></div>
         </div>
@@ -479,6 +528,14 @@ const t200 = document.querySelector("[data-count]");
 setTimeout(() => countTo(t200, 200, n => n, 1400), 400);
 
 /* case 1: before / now */
+/* hero tiles: week grid + 3D tilt */
+const wk = document.querySelector(".weeks"); let wh = ""; const ON = [9,21,30,41,48];
+for (let i=0;i<52;i++){ const k = ON.indexOf(i); wh += k > -1 ? '<i class="on" style="--d:' + (k*.35) + 's"></i>' : '<i></i>'; }
+wk.innerHTML = wh;
+if (!RM && matchMedia("(hover:hover)").matches) document.querySelectorAll(".tile").forEach(t => {
+  t.addEventListener("pointermove", e => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5; t.style.transition = "box-shadow .6s"; t.style.transform = "rotateY(" + (x*14) + "deg) rotateX(" + (-y*12) + "deg) translateY(-4px)"; });
+  t.addEventListener("pointerleave", () => { t.style.transition = ""; t.style.transform = ""; });
+});
 const xl = (rows, typed) => { let h = '<div class="xl">'; for (let r=0;r<rows;r++) for (let c=0;c<7;c++) h += '<i class="' + (r===0?'h':(typed && (r*3+c)%4===0?'t':'')) + '"></i>'; return h + '</div>'; };
 const CH = [
   { t:"Owner statements", m:"2 days → export",
@@ -496,9 +553,9 @@ const CH = [
   { t:"Next year's sheets", m:"rebuilt → already made",
     was:{ big:"Built again", sub:"every January, for every owner", det:"A fresh workbook per owner, copied and fixed by hand.", viz: xl(5,false) },
     now:{ big:"Already made", sub:"one sheet per flat, in her layout", det:"Next year's set is waiting in her Drive. She saw it and realised she never has to do the Excel again.", viz:'<div class="pages"><div>2026 · flat 1</div><div>2026 · flat 2</div><div>2026 · flat 3</div></div>' } },
-  { t:"What owners say", m:"0 → 7 of 7",
+  { t:"Owner reviews", m:"none → 7 collected",
     was:{ big:"0", sub:"words from an owner, anywhere", det:"Hundreds of glowing guest reviews on Airbnb. Nothing a new villa owner could read.", viz:'<div class="ghost">no owner reviews online</div>' },
-    now:{ big:"7 of 7", sub:"would recommend her", det:"One short review page in three languages. Seven owners answered, every one gave 5 out of 5 for communication, two said it on video.", viz:'<div class="stars"><div class="row"><span>★</span><span style="animation-delay:.1s">★</span><span style="animation-delay:.2s">★</span><span style="animation-delay:.3s">★</span><span style="animation-delay:.4s">★</span></div><b>7 / 7</b><small>owners would recommend</small></div>' } },
+    now:{ big:"7 collected", sub:"by one link we built", det:"A short review page owners open on their phone, in English or Polish. Seven owners answered in a few weeks, two of them on video, and every word is ready for her website.", viz:'<div class="stars"><div class="row"><span>★</span><span style="animation-delay:.1s">★</span><span style="animation-delay:.2s">★</span><span style="animation-delay:.3s">★</span><span style="animation-delay:.4s">★</span></div><b>7</b><small>owner reviews, 2 on video</small></div>' } },
   { t:"A page for owners", m:"guests only → owners too",
     was:{ big:"Guests only", sub:"one website, one door", det:"Her site spoke to holiday guests. An owner abroad had nothing to read before trusting her with a villa.", viz:'<div class="ghost">book a stay ▸<br><span style="opacity:.6">(nothing for owners)</span></div>' },
     now:{ big:"A door for owners", sub:"built and ready", det:"Owner videos and quotes, her guest reviews, an earnings calculator and a sample statement, on a calm premium page.", viz:'<div class="pages"><div>Owners</div><div>Your villa, cared for</div><div>Reviews</div></div>' } }
