@@ -149,43 +149,54 @@ section{position:relative}
 .sec-head h2{margin:14px 0 16px}
 .sec-head p{color:var(--ink-2);font-size:1.12rem}
 
-/* BEFORE / AFTER */
-.compare{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow-lg);background:#fff;user-select:none;touch-action:pan-y}
-.side{padding:42px clamp(22px,4vw,54px) 48px;min-height:520px}
-.side h3{font-size:2rem;margin-bottom:6px}
-.side .sub{color:var(--muted);margin-bottom:26px}
-.manual{background:linear-gradient(160deg,oklch(95% .02 50),oklch(92% .03 40))}
-.auto{position:absolute;inset:0;background:linear-gradient(160deg,oklch(96% .025 150),oklch(93.5% .035 145));clip-path:inset(0 0 0 50%)}
-.auto .inner{margin-left:auto;width:100%}
-.tl{list-style:none;display:grid;gap:12px;max-width:520px}
-.tl li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;background:oklch(100% 0 0/.75);border-radius:16px;padding:12px 16px;box-shadow:0 1px 0 oklch(85% .02 70)}
-.tl time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.manual .tl li span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--clay);margin-right:8px;vertical-align:1px}
-.auto .tl li span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sage);margin-right:8px;vertical-align:1px}
-.auto .tl{margin-left:auto}
-.auto h3,.auto .sub{text-align:right}
-.handle{position:absolute;top:0;bottom:0;left:50%;width:0;z-index:4}
-.handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px oklch(80% .02 70/.4)}
-.knob{position:absolute;top:50%;left:0;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:var(--shadow-lg);display:grid;place-items:center;font-weight:700;color:var(--ink-2);cursor:ew-resize;border:0}
-.knob:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
-.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5}
-.tl li{transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .5s}
-.compare.scrubbed .tl li{opacity:.45}
-.compare .tl li.now{opacity:1;transform:scale(1.03);box-shadow:0 14px 30px -14px oklch(30% .05 60/.35)}
-.manual .tl li.now{background:#fff;box-shadow:0 14px 30px -14px oklch(50% .12 40/.45)}
-.knob{font-size:.8rem;cursor:default}
-.scrub{display:flex;align-items:center;gap:14px;max-width:560px;margin:26px auto 0;color:var(--muted);font-size:.85rem}
-.scrub input{flex:1}
-.compare-hint{margin-top:14px;text-align:center;color:var(--muted);font-size:.92rem}
-.side .tl{width:calc(50% - 34px);max-width:none}
-.manual h3,.manual .sub{max-width:calc(50% - 34px)}
-.auto h3,.auto .sub{margin-left:auto;max-width:calc(50% - 34px)}
-@media(max-width:760px){
-  .side{min-height:0}.side .tl{width:100%}.manual h3,.manual .sub,.auto h3,.auto .sub{max-width:none}
-  .auto{position:relative;clip-path:none}.auto h3,.auto .sub{text-align:left}
-  .handle,.compare input[type=range],.compare-hint{display:none}
-  .tl li{grid-template-columns:52px 1fr;font-size:.94rem}}
-
+/* BEFORE / AFTER: two phones, one day */
+.day{position:relative;border-radius:34px;overflow:hidden;box-shadow:var(--shadow-lg);padding:34px clamp(18px,3vw,40px) 30px;background:var(--sky,linear-gradient(180deg,oklch(90% .05 80),oklch(96% .02 85)));transition:background 1s var(--ease)}
+.day::before{content:"";position:absolute;left:50%;top:var(--sunY,30%);width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(closest-side,var(--sun,oklch(92% .12 85/.9)),transparent);transition:top 1s var(--ease),background 1s;pointer-events:none}
+.dgrid{position:relative;display:grid;grid-template-columns:1fr 200px 1fr;gap:26px;align-items:start}
+.dside h3{font-size:1.9rem;color:var(--dink,var(--ink));transition:color 1s}
+.dside .sub{color:var(--dmuted,var(--muted));font-size:.95rem;margin-bottom:16px;transition:color 1s}
+.dside.r{text-align:right}
+.dphone{position:relative;margin:0 auto;width:min(270px,100%);height:330px;border-radius:34px;background:oklch(22% .02 260);padding:9px;box-shadow:inset 0 0 0 2px oklch(42% .02 260),0 30px 50px -20px oklch(15% .05 260/.5);transition:transform .8s var(--ease)}
+.dside.l .dphone{transform:rotateY(10deg) rotateZ(-2deg)}
+.dside.r .dphone{transform:rotateY(-10deg) rotateZ(2deg)}
+.dgrid{perspective:1200px}
+.dscr{height:100%;border-radius:26px;overflow:hidden;position:relative;padding:34px 10px 10px;display:flex;flex-direction:column;gap:7px;text-align:left}
+.l .dscr{background:linear-gradient(oklch(96% .02 40),oklch(93% .03 35))}
+.r .dscr{background:linear-gradient(oklch(97% .02 150),oklch(94% .03 150))}
+.dscr::before{content:"";position:absolute;top:8px;left:50%;translate:-50% 0;width:64px;height:18px;border-radius:12px;background:oklch(22% .02 260)}
+.dscr .clk{position:absolute;top:9px;left:16px;font-size:.66rem;font-weight:700;color:var(--ink-2)}
+.dscr .badge{position:absolute;top:7px;right:14px;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:oklch(60% .19 28);color:#fff;font-size:.68rem;font-weight:700;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.dscr .badge.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.r .dscr .badge{background:var(--sage)}
+.dn{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:14px;background:#fff;box-shadow:0 6px 14px -8px oklch(30% .03 60/.3);animation:dn .6s var(--ease) both;font-size:.78rem;line-height:1.25}
+.dn .ic{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:15px}
+.l .dn .ic{background:oklch(93% .04 40)}
+.r .dn .ic{background:var(--sage-soft)}
+.dn b{display:block;font-size:.8rem}
+.dn small{color:var(--muted);font-size:.7rem}
+.dn.old{opacity:.55;transform:scale(.97)}
+.l .dn.bad{box-shadow:0 0 0 1.5px oklch(65% .17 28/.6),0 6px 14px -8px oklch(30% .03 60/.3)}
+@keyframes dn{from{opacity:0;transform:translateY(-14px) scale(.95)}}
+.dcap{margin-top:16px;min-height:3.4em;font-size:1rem;color:var(--dink,var(--ink));transition:color 1s}
+.dstat{display:flex;gap:10px;margin-top:12px}
+.r .dstat{justify-content:flex-end}
+.dstat div{background:oklch(100% 0 0/.75);backdrop-filter:blur(6px);border-radius:14px;padding:9px 13px;text-align:left}
+.dstat b{display:block;font-family:var(--display);font-size:1.6rem;line-height:1}
+.dstat span{font-size:.72rem;color:var(--muted)}
+.l .dstat b{color:oklch(52% .15 32)}
+.r .dstat b{color:var(--sage-2)}
+.dmid{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:70px}
+.dial{width:170px;height:170px;border-radius:50%;background:oklch(100% 0 0/.85);box-shadow:0 0 0 8px oklch(100% 0 0/.35),var(--shadow-lg);position:relative}
+.dial svg{width:100%;height:100%}
+.dial .hand{transform-origin:85px 85px;transition:transform 1s var(--ease)}
+.dtime{font-family:var(--display);font-size:2.4rem;font-weight:600;color:var(--dink,var(--ink));transition:color 1s}
+.dmid .vs{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dmuted,var(--muted))}
+.dctl{position:relative;display:flex;align-items:center;gap:14px;max-width:640px;margin:26px auto 0;color:var(--dmuted,var(--muted));font-size:.85rem}
+.dctl input{flex:1}
+.dctl button{border:0;background:oklch(100% 0 0/.85);border-radius:99px;padding:.55em 1em;font-weight:600;font-size:.85rem;color:var(--ink)}
+.dticks{display:flex;justify-content:space-between;max-width:420px;margin:8px auto 0;font-size:.72rem;color:var(--dmuted,var(--muted));padding:0 60px 0 110px}
+@media(max-width:860px){.day{padding:24px 14px 22px}.dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.dside{min-width:0}.dside .sub{font-size:.8rem}.dphone{width:100%;border-radius:26px;padding:6px}.dscr{border-radius:21px;padding:30px 6px 6px}.dn{padding:7px;gap:6px}.dn .ic{width:24px;height:24px;font-size:12px}.dmid{grid-column:span 2;order:-1;flex-direction:row;justify-content:center;padding-top:0}.dial{width:92px;height:92px}.dphone{height:300px}.dside h3{font-size:1.35rem}.dside.r{text-align:left}.r .dstat{justify-content:flex-start}.dside.l .dphone,.dside.r .dphone{transform:none}.dcap{font-size:.86rem}.dn{font-size:.72rem}.dn small{display:none}.dstat{flex-direction:column}.dticks{display:none}}
 /* JOURNEY */
 .journey{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
 .path{position:relative;display:grid;gap:10px}
@@ -230,34 +241,38 @@ section{position:relative}
 @media(max-width:940px){.journey{grid-template-columns:1fr}.device-wrap{min-height:500px;order:-1}.device{width:270px;height:480px;transform:rotateY(-8deg) rotateX(4deg)}}
 
 /* CALCULATOR */
-.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
-.panel{background:#fff;border-radius:28px;padding:34px clamp(22px,3vw,40px);box-shadow:var(--shadow)}
-.fld{padding:16px 0;border-bottom:1px solid oklch(92% .01 80)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panel{background:#fff;border-radius:28px;padding:30px clamp(22px,3vw,38px);box-shadow:var(--shadow)}
+.grp{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:18px 0 2px}
+.grp:first-child{margin-top:0}
+.fld{padding:13px 0;border-bottom:1px solid oklch(92% .01 80)}
 .fld:last-child{border-bottom:0}
-.fld label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.fld label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:.98rem}
 .fld label output{font-variant-numeric:tabular-nums;color:var(--sage-2);font-weight:700}
-.fld small{color:var(--muted);font-size:.86rem;display:block;margin-bottom:10px}
+.fld small{color:var(--muted);font-size:.84rem;display:block;margin-bottom:9px}
 input[type=range].r{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--sage) var(--p,50%),oklch(91% .015 80) var(--p,50%));outline:none}
 input[type=range].r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px oklch(30% .03 60/.3),inset 0 0 0 6px var(--sage);cursor:pointer}
 input[type=range].r::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px oklch(30% .03 60/.3),inset 0 0 0 6px var(--sage);cursor:pointer}
 input[type=range].r:focus-visible::-webkit-slider-thumb{outline:3px solid var(--sage);outline-offset:2px}
-.result{background:linear-gradient(165deg,oklch(30% .04 160),oklch(24% .035 170));color:var(--paper);display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
-.result::before{content:"";position:absolute;width:140%;aspect-ratio:1;top:-60%;background:radial-gradient(closest-side,oklch(60% .09 150/.35),transparent)}
-.ring{position:relative;width:220px;height:220px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .bg{stroke:oklch(100% 0 0/.12)}
-.ring .fg{stroke:oklch(82% .12 150);stroke-linecap:round;transition:stroke-dashoffset .9s var(--ease)}
-.ring .val{position:absolute;inset:0;display:grid;place-content:center}
-.ring .val b{font-family:var(--display);font-size:4rem;line-height:1}
-.ring .val span{font-size:.85rem;opacity:.8}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;position:relative}
-.kpis div{background:oklch(100% 0 0/.07);border-radius:16px;padding:14px}
+.result{position:sticky;top:84px;background:radial-gradient(120% 70% at 85% 0%,oklch(48% .08 150),transparent 60%),linear-gradient(165deg,oklch(32% .05 158),oklch(23% .035 168));color:var(--paper);overflow:hidden}
+.result .lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:600}
+.big{font-family:var(--display);font-size:clamp(3.4rem,5vw,4.6rem);line-height:1;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.yr{opacity:.8}
+.yr b{color:oklch(85% .12 150)}
+.bars{display:flex;height:16px;border-radius:99px;overflow:hidden;background:oklch(100% 0 0/.1);margin:22px 0 14px}
+.bars i{display:block;height:100%;transition:width .8s var(--ease)}
+.leg{display:grid;gap:9px;font-size:.9rem}
+.leg div{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center}
+.leg i{width:12px;height:12px;border-radius:4px}
+.leg b{font-variant-numeric:tabular-nums}
+.c1{background:oklch(82% .13 150)}.c2{background:oklch(85% .11 85)}.c3{background:oklch(78% .1 40)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.kpis div{background:oklch(100% 0 0/.08);border-radius:16px;padding:13px 14px}
 .kpis b{display:block;font-family:var(--display);font-size:2rem;line-height:1.1}
-.kpis span{font-size:.82rem;opacity:.8}
-.result .btn{background:var(--paper);color:var(--ink);margin-top:8px;position:relative}
-.result small{opacity:.65;font-size:.78rem;position:relative}
-@media(max-width:900px){.calc{grid-template-columns:1fr}}
-
+.kpis span{font-size:.8rem;opacity:.8}
+.result .btn{background:var(--paper);color:var(--ink);margin-top:20px;width:100%;justify-content:center}
+.result small{display:block;opacity:.6;font-size:.76rem;margin-top:12px;text-align:center}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.result{position:relative;top:0}}
 /* WHAT I BUILD: bento */
 .bento{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;perspective:1400px}
 .bx{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .6s var(--ease),box-shadow .6s var(--ease);isolation:isolate}
@@ -449,37 +464,36 @@ footer a{color:var(--ink-2)}
     <div class="sec-head rv">
       <p class="eyebrow">The same Tuesday, twice</p>
       <h2>Doing it all yourself, <em>or letting it run.</em></h2>
-      <p>Same clients, same messages, same day. The only difference is who does the admin. Move through the day below.</p>
+      <p>Same clients, same messages, same day. Watch both phones as the day goes on. The only difference is who does the admin.</p>
     </div>
-    <div class="compare rv" id="compare">
-      <div class="side manual">
-        <h3>Doing it yourself</h3>
-        <p class="sub">Phone in one hand, client in the other.</p>
-        <ol class="tl">
-          <li><time>07:40</time><span>Answering three messages before your first client walks in.</span></li>
-          <li><time>12:15</time><span>Lunch goes on rescheduling two people who can't make it.</span></li>
-          <li><time>16:00</time><span>Someone didn't show up. Nobody reminded them.</span></li>
-          <li><time>19:30</time><span>You meant to check in on last week's clients. You didn't.</span></li>
-          <li><time>22:50</time><span>A new client asks about Thursday. You see it in the morning. They've booked somewhere else.</span></li>
-        </ol>
-      </div>
-      <div class="side auto" aria-label="Running on its own">
-        <div class="inner">
+    <div class="day rv" id="dayBox">
+      <div class="dgrid">
+        <div class="dside l">
+          <h3>Doing it yourself</h3>
+          <p class="sub">Phone in one hand, client in the other.</p>
+          <div class="dphone"><div class="dscr" id="phL"><span class="clk" id="clkL">07:40</span><span class="badge" id="bdL">0</span></div></div>
+          <p class="dcap" id="capL"></p>
+          <div class="dstat"><div><b id="hL">0 h</b><span>on admin today</span></div><div><b id="xL">0</b><span>clients lost</span></div></div>
+        </div>
+        <div class="dmid" aria-hidden="true">
+          <div class="dial"><svg viewBox="0 0 170 170">
+            <g stroke="oklch(75% .02 70)" stroke-width="2" stroke-linecap="round" id="ticks"></g>
+            <line class="hand" id="hHand" x1="85" y1="85" x2="85" y2="48" stroke="oklch(30% .03 60)" stroke-width="5" stroke-linecap="round"/>
+            <line class="hand" id="mHand" x1="85" y1="85" x2="85" y2="30" stroke="oklch(56% .075 150)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="85" cy="85" r="6" fill="oklch(30% .03 60)"/></svg></div>
+          <div class="dtime" id="dTime">07:40</div>
+          <span class="vs">Tuesday</span>
+        </div>
+        <div class="dside r">
           <h3>Running on its own</h3>
           <p class="sub">You work with clients. The rest moves.</p>
-          <ol class="tl">
-            <li><time>07:40</time><span>Coffee. The three messages were answered last night.</span></li>
-            <li><time>12:15</time><span>Lunch. Two clients moved themselves to a free slot.</span></li>
-            <li><time>16:00</time><span>Everyone shows up. The reminder went out yesterday.</span></li>
-            <li><time>19:30</time><span>Last week's clients got a kind check-in and a link to rebook.</span></li>
-            <li><time>22:50</time><span>You're asleep. The new client got a reply and booked Thursday at 10:30.</span></li>
-          </ol>
+          <div class="dphone"><div class="dscr" id="phR"><span class="clk" id="clkR">07:40</span><span class="badge" id="bdR">0</span></div></div>
+          <p class="dcap" id="capR"></p>
+          <div class="dstat"><div><b id="hR">0 h</b><span>on admin today</span></div><div><b id="xR">0</b><span>clients booked</span></div></div>
         </div>
       </div>
-      <div class="handle"><span class="knob" aria-hidden="true" id="knobT">07:40</span></div>
+      <div class="dctl"><button type="button" id="dPlay">Pause</button><span>Morning</span><input class="r" type="range" id="scrub" min="0" max="4" step="1" value="0" aria-label="Move through the day"><span>Night</span></div>
     </div>
-    <div class="scrub"><span>Morning</span><input class="r" type="range" id="scrub" min="0" max="4" step="1" value="0" aria-label="Move through the day"><span>Night</span></div>
-    <p class="compare-hint">Move through the day and watch both sides.</p>
   </div>
 </section>
 
@@ -519,28 +533,37 @@ footer a{color:var(--ink-2)}
   <div class="wrap">
     <div class="sec-head rv">
       <p class="eyebrow">Your numbers</p>
-      <h2>How many evenings <em>could you get back?</em></h2>
-      <p>Move the sliders to match your week. It's a rough planning estimate, not a promise, but it shows where your time goes.</p>
+      <h2>What could it <em>bring in, and give back?</em></h2>
+      <p>Move the sliders to match your practice. It's a rough planning estimate from your own numbers, not a promise, but it shows where money and time slip away.</p>
     </div>
     <div class="calc rv">
       <div class="panel">
+        <p class="grp">Your practice</p>
+        <div class="fld"><label for="val">Price of one session (€) <output id="o-val"></output></label><small>Your average session or treatment</small><input class="r" type="range" id="val" min="20" max="250" step="5" value="70"></div>
+        <p class="grp">Money slipping away</p>
+        <div class="fld"><label for="ns">No-shows or late cancellations a month <output id="o-ns"></output></label><small>The empty slots that hurt</small><input class="r" type="range" id="ns" min="0" max="30" value="6"></div>
+        <div class="fld"><label for="miss">New enquiries answered too late a month <output id="o-miss"></output></label><small>Seen hours later, or never booked</small><input class="r" type="range" id="miss" min="0" max="40" value="8"></div>
+        <div class="fld"><label for="lapse">Past clients who never rebook a month <output id="o-lapse"></output></label><small>Nobody checked in after their session</small><input class="r" type="range" id="lapse" min="0" max="40" value="10"></div>
+        <p class="grp">Time on admin</p>
         <div class="fld"><label for="msgs">Messages and enquiries a week <output id="o-msgs"></output></label><small>WhatsApp, Instagram, email, website</small><input class="r" type="range" id="msgs" min="5" max="150" value="40"></div>
         <div class="fld"><label for="mins">Minutes each, on average <output id="o-mins"></output></label><small>Reading, checking your diary, writing back</small><input class="r" type="range" id="mins" min="1" max="15" value="5"></div>
-        <div class="fld"><label for="ns">No-shows or late cancellations a month <output id="o-ns"></output></label><small>The empty slots that hurt</small><input class="r" type="range" id="ns" min="0" max="30" value="6"></div>
-        <div class="fld"><label for="val">Price of one session (€) <output id="o-val"></output></label><small>Your average session or treatment</small><input class="r" type="range" id="val" min="20" max="250" step="5" value="70"></div>
-        <div class="fld"><label for="red">Fewer no-shows with reminders <output id="o-red"></output></label><small>Set a share you think is realistic for you</small><input class="r" type="range" id="red" min="0" max="80" step="5" value="30"></div>
       </div>
       <div class="panel result">
-        <div class="ring">
-          <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
-          <div class="val"><b id="hrs">0</b><span>hours a month back</span></div>
+        <p class="lbl">Extra revenue a month</p>
+        <div class="big" id="rev">€0</div>
+        <p class="yr">That's <b id="revY">€0</b> a year</p>
+        <div class="bars"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+        <div class="leg">
+          <div><i class="c1"></i><span>Fewer no-shows (reminders)</span><b id="r1">€0</b></div>
+          <div><i class="c2"></i><span>Enquiries won (instant replies)</span><b id="r2">€0</b></div>
+          <div><i class="c3"></i><span>Clients coming back (follow-ups)</span><b id="r3">€0</b></div>
         </div>
         <div class="kpis">
+          <div><b id="hrs">0</b><span>hours a month back</span></div>
           <div><b id="eve">0</b><span>free evenings a month</span></div>
-          <div><b id="eur">€0</b><span>fewer empty slots a month</span></div>
         </div>
         <a class="btn" data-cta="calculator" href="https://calendly.com/cholodowskia/free-ai-discovery-call" target="_blank" rel="noopener">Talk these numbers through</a>
-        <small>An evening here means 3 hours.</small>
+        <small>Assumes reminders save 1 in 3 no-shows, instant replies win 1 in 3 late enquiries, and a kind check-in brings back 1 in 5 clients. An evening here means 3 hours.</small>
       </div>
     </div>
   </div>
@@ -685,16 +708,60 @@ footer a{color:var(--ink-2)}
     document.querySelector('.stage').addEventListener('pointerleave',()=>plane.style.transform='');
   }
 
-  /* before / after */
-  const cmp=$('compare'),scrub=$('scrub'),T=['07:40','12:15','16:00','19:30','22:50'];
-  function showT(i){cmp.classList.add('scrubbed');$('knobT').textContent=T[i];
-    cmp.querySelectorAll('.tl').forEach(l=>[...l.children].forEach((li,k)=>li.classList.toggle('now',k===i)));
-    scrub.style.setProperty('--p',(i/4*100)+'%');}
-  scrub.addEventListener('input',()=>{showT(+scrub.value);step('compare-scrubbed',1);});
-  /* play through the day once when it comes into view */
-  let played=false;
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!played&&!reduce){played=true;let i=0;showT(0);
-    const iv=setInterval(()=>{i++;if(i>4){clearInterval(iv);return;}scrub.value=i;showT(i);},1400);}}),{threshold:.5}).observe(cmp);
+  /* before / after: one day, two phones */
+  const D=[
+    {t:'07:40',hr:7+40/60,
+     L:['💬','3 unread messages','Reply before your first client?',0],R:['✓','3 messages answered','Overnight, in your tone'],
+     cL:'Answering three messages before your first client walks in.',cR:'Coffee. The three messages were answered last night.',hL:.5,xL:0,xR:0,unL:3,
+     sky:'linear-gradient(180deg,oklch(90% .06 75),oklch(96% .025 85))',sun:'oklch(93% .13 85/.9)',sunY:'48%'},
+    {t:'12:15',hr:12.25,
+     L:['📅','2 people need to move','Back and forth over lunch',0],R:['✓','2 clients rescheduled','They picked a free slot'],
+     cL:'Lunch goes on rescheduling two people who can\'t make it.',cR:'Lunch. Two clients moved themselves to a free slot.',hL:1.25,xL:0,xR:0,unL:5,
+     sky:'linear-gradient(180deg,oklch(88% .05 230),oklch(97% .015 90))',sun:'oklch(97% .08 95/.9)',sunY:'-10%'},
+    {t:'16:00',hr:16,
+     L:['⚠️','No-show at 16:00','Nobody reminded them',1],R:['✓','Everyone showed up','Reminder went out yesterday'],
+     cL:'Someone didn\'t show up. Nobody reminded them.',cR:'Everyone shows up. The reminder went out yesterday.',hL:1.75,xL:1,xR:0,unL:6,
+     sky:'linear-gradient(180deg,oklch(86% .06 70),oklch(95% .03 75))',sun:'oklch(90% .13 70/.85)',sunY:'20%'},
+    {t:'19:30',hr:19.5,
+     L:['📝','Follow-ups not sent','Maybe tomorrow',0],R:['✓','6 check-ins sent','With a link to rebook'],
+     cL:'You meant to check in on last week\'s clients. You didn\'t.',cR:'Last week\'s clients got a kind check-in and a link to rebook.',hL:2.75,xL:1,xR:0,unL:9,
+     sky:'linear-gradient(180deg,oklch(62% .09 300),oklch(82% .09 45))',sun:'oklch(80% .15 45/.85)',sunY:'62%',dark:1},
+    {t:'22:50',hr:22+50/60,
+     L:['🌙','New client, unanswered','They booked somewhere else',1],R:['✓','Booked: Thu 10:30','While you were asleep'],
+     cL:'A new client asks about Thursday. You see it in the morning. They\'ve booked somewhere else.',cR:'You\'re asleep. The new client got a reply and booked Thursday at 10:30.',hL:3.5,xL:2,xR:1,unL:12,
+     sky:'linear-gradient(180deg,oklch(28% .05 262),oklch(40% .06 275))',sun:'oklch(85% .04 260/.35)',sunY:'8%',dark:2}
+  ];
+  const dayBox=$('dayBox'),scrub=$('scrub');
+  const tk=$('ticks');for(let i=0;i<12;i++){const a=i*30*Math.PI/180;const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',85+Math.sin(a)*70);l.setAttribute('y1',85-Math.cos(a)*70);l.setAttribute('x2',85+Math.sin(a)*(i%3?64:58));l.setAttribute('y2',85-Math.cos(a)*(i%3?64:58));tk.appendChild(l);}
+  function note(n,cls){const d=document.createElement('div');d.className='dn'+(cls||'');
+    d.innerHTML=`<span class="ic">${n[0]}</span><span><b></b><small></small></span>`;d.querySelector('b').textContent=n[1];d.querySelector('small').textContent=n[2];return d;}
+  let dI=-1;
+  function showDay(i){
+    const s=D[i];dI=i;
+    dayBox.style.setProperty('--sky',s.sky);dayBox.style.setProperty('--sun',s.sun);dayBox.style.setProperty('--sunY',s.sunY);
+    dayBox.style.setProperty('--dink',s.dark?'oklch(97% .01 85)':'');dayBox.style.setProperty('--dmuted',s.dark?'oklch(90% .02 85/.8)':'');
+    if(!s.dark){dayBox.style.removeProperty('--dink');dayBox.style.removeProperty('--dmuted');}
+    $('dTime').textContent=s.t;$('clkL').textContent=s.t;$('clkR').textContent=s.t;
+    $('hHand').style.transform=`rotate(${(s.hr%12)*30}deg)`;$('mHand').style.transform=`rotate(${(s.hr*60%60)*6+ Math.floor(s.hr)*360}deg)`;
+    ['L','R'].forEach(side=>{const ph=$('ph'+side);ph.querySelectorAll('.dn').forEach(n=>n.remove());
+      for(let k=i;k>=0;k--){const n=note(D[k][side],(k<i?' old':'')+(side==='L'&&D[k].L[3]?' bad':''));
+        if(k<i)n.style.animation='none';ph.appendChild(n);if(ph.querySelectorAll('.dn').length>=4)break;}});
+    $('capL').textContent=s.cL;$('capR').textContent=s.cR;
+    $('bdL').textContent=s.unL;$('bdR').textContent=i+1;
+    ['bdL','bdR'].forEach(b=>{$(b).classList.remove('bump');void $(b).offsetWidth;$(b).classList.add('bump');});
+    $('hL').textContent=s.hL+' h';$('hR').textContent='0 h';$('xL').textContent=s.xL;$('xR').textContent=s.xR+1;
+    scrub.value=i;scrub.style.setProperty('--p',(i/4*100)+'%');
+  }
+  let dTimer=null,dPlaying=!reduce;
+  function dStart(){clearInterval(dTimer);dPlaying=true;$('dPlay').textContent='Pause';dTimer=setInterval(()=>showDay((dI+1)%D.length),2600);}
+  function dStop(){clearInterval(dTimer);dPlaying=false;$('dPlay').textContent='Play';}
+  $('dPlay').addEventListener('click',()=>{dPlaying?dStop():dStart();});
+  scrub.addEventListener('input',()=>{dStop();showDay(+scrub.value);step('compare-scrubbed',1);});
+  showDay(0);
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&dPlaying&&!dTimer){dStart();}
+    else if(!e.isIntersecting&&dTimer){clearInterval(dTimer);dTimer=null;}}),{threshold:.35}).observe(dayBox);
+  if(reduce)dStop();
 
   /* journey */
   const J=[
@@ -755,18 +822,19 @@ footer a{color:var(--ink-2)}
     else if(e.isIntersecting&&$('play').dataset.auto==='1'){playing=true;$('play').dataset.auto='';$('play').textContent='Pause';t0=performance.now();}}),{threshold:.3}).observe($('journey'));
 
   /* calculator */
-  const F={msgs:v=>v,mins:v=>v+' min',ns:v=>v,val:v=>'€'+v,red:v=>v+'%'};
+  const F={val:v=>'€'+v,ns:v=>v,miss:v=>v,lapse:v=>v,msgs:v=>v,mins:v=>v+' min'};
   const ids=Object.keys(F);
-  function fmt(n){return n.toLocaleString('en-GB');}
+  const eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
   function calc(){
     ids.forEach(id=>{const el=$(id);$('o-'+id).textContent=F[id](+el.value);
       el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');});
-    const msgs=+$('msgs').value,mins=+$('mins').value,ns=+$('ns').value,val=+$('val').value,red=+$('red').value/100;
-    const hrs=Math.round(msgs*mins*4.33*0.8/60); /* assume about 80% of the message handling can run on its own */
-    const eve=Math.floor(hrs/3);
-    const eur=Math.round(ns*red*val/5)*5;
-    $('hrs').textContent=hrs;$('eve').textContent=eve;$('eur').textContent='€'+fmt(eur);
-    const C=326.7;$('ringFg').style.strokeDashoffset=C-C*Math.min(1,hrs/60);
+    const val=+$('val').value,ns=+$('ns').value,miss=+$('miss').value,lapse=+$('lapse').value,msgs=+$('msgs').value,mins=+$('mins').value;
+    const r1=ns*val/3,r2=miss*val/3,r3=lapse*val/5,tot=r1+r2+r3;
+    $('rev').textContent=eur(tot);$('revY').textContent=eur(tot*12);
+    $('r1').textContent=eur(r1);$('r2').textContent=eur(r2);$('r3').textContent=eur(r3);
+    const max=Math.max(tot,1);$('b1').style.width=(r1/max*100)+'%';$('b2').style.width=(r2/max*100)+'%';$('b3').style.width=(r3/max*100)+'%';
+    const hrs=Math.round(msgs*mins*4.33*0.8/60); /* about 80% of message handling can run on its own */
+    $('hrs').textContent=hrs;$('eve').textContent=Math.floor(hrs/3);
   }
   ids.forEach(id=>$(id).addEventListener('input',()=>{calc();step('calc-used',3);}));
   calc();
