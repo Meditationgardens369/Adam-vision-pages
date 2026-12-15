@@ -198,48 +198,111 @@ section{position:relative}
 .dticks{display:flex;justify-content:space-between;max-width:420px;margin:8px auto 0;font-size:.72rem;color:var(--dmuted,var(--muted));padding:0 60px 0 110px}
 @media(max-width:860px){.day{padding:24px 14px 22px}.dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.dside{min-width:0}.dside .sub{font-size:.8rem}.dphone{width:100%;border-radius:26px;padding:6px}.dscr{border-radius:21px;padding:30px 6px 6px}.dn{padding:7px;gap:6px}.dn .ic{width:24px;height:24px;font-size:12px}.dmid{grid-column:span 2;order:-1;flex-direction:row;justify-content:center;padding-top:0}.dial{width:92px;height:92px}.dphone{height:300px}.dside h3{font-size:1.35rem}.dside.r{text-align:left}.r .dstat{justify-content:flex-start}.dside.l .dphone,.dside.r .dphone{transform:none}.dcap{font-size:.86rem}.dn{font-size:.72rem}.dn small{display:none}.dstat{flex-direction:column}.dticks{display:none}}
 /* JOURNEY */
-.journey{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.path{position:relative;display:grid;gap:10px}
-.st{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;text-align:left;background:none;border:0;padding:12px 14px;border-radius:18px;transition:background .35s var(--ease)}
-.st:hover{background:oklch(100% 0 0/.6)}
-.st .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:1.4rem;font-weight:700;background:#fff;box-shadow:var(--shadow);color:var(--ink-2);transition:all .45s var(--ease);position:relative;z-index:1}
-.st strong{display:block;font-size:1.08rem}
-.st small{color:var(--muted);font-size:.9rem}
-.st.on{background:#fff;box-shadow:var(--shadow)}
-.st.on .n{background:var(--sage);color:#fff;transform:scale(1.08)}
-.path::before{content:"";position:absolute;left:39px;top:40px;bottom:40px;width:2px;background:linear-gradient(var(--rule),var(--rule)) no-repeat;}
-.path .fill{position:absolute;left:39px;top:40px;width:2px;background:var(--sage);height:0;transition:height .7s var(--ease)}
-.device-wrap{perspective:1600px;display:grid;place-items:center;min-height:620px;position:relative}
-.device-wrap::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,oklch(90% .06 150/.8),transparent)}
-.device{position:relative;width:300px;height:600px;border-radius:46px;background:oklch(22% .02 260);padding:13px;box-shadow:inset 0 0 0 2px oklch(42% .02 260),40px 60px 80px -30px oklch(20% .05 60/.45);transform:rotateY(-16deg) rotateX(6deg) rotateZ(1deg);transition:transform 1s var(--ease)}
-.device:hover{transform:rotateY(-6deg) rotateX(2deg)}
-.device .scr{height:100%;border-radius:34px;background:linear-gradient(oklch(98% .006 90),oklch(96% .01 85));overflow:hidden;position:relative;display:flex;flex-direction:column}
-.device .notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:96px;height:26px;border-radius:20px;background:oklch(22% .02 260);z-index:3}
-.device .bar{padding:46px 18px 12px;border-bottom:1px solid oklch(90% .01 80);display:flex;gap:10px;align-items:center}
-.device .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--clay),oklch(72% .1 70));display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem}
-.device .who{font-size:.9rem;font-weight:700;line-height:1.2}
-.device .who small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
-.chat{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:9px;overflow:hidden;font-size:.86rem;line-height:1.35}
-.m{max-width:84%;padding:9px 12px;border-radius:16px;animation:min .55s var(--ease) both}
+.journey{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.steps{display:grid;gap:8px}
+.st{display:block;width:100%;text-align:left;background:oklch(100% 0 0/.45);border:0;border-radius:20px;padding:12px 16px;transition:background .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease);position:relative;overflow:hidden}
+.st:hover{background:oklch(100% 0 0/.8)}
+.st .sttop{display:flex;align-items:center;gap:14px}
+.st .ic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#fff;box-shadow:var(--shadow);transition:transform .4s var(--ease)}
+.st strong{display:block;font-size:1.04rem}
+.st small{color:var(--muted);font-size:.86rem}
+.st .n{margin-left:auto;font-family:var(--display);font-size:1.3rem;color:var(--rule)}
+.st .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.st .more>div{overflow:hidden}
+.st .more p{font-size:.92rem;color:var(--ink-2);margin-top:10px;padding-left:58px}
+.st .more p b{color:var(--ink);font-weight:700}
+.st .more p.you b{color:var(--sage-2)}
+.st.on{background:#fff;box-shadow:var(--shadow-lg);transform:translateX(6px)}
+.st.on .ic{transform:scale(1.08) rotate(-4deg);background:var(--sage-soft)}
+.st.on .n{color:var(--sage)}
+.st.on .more{grid-template-rows:1fr}
+.st .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--sage)}
+.jstage{position:relative;min-height:640px;perspective:1600px;display:grid;place-items:center}
+.jstage::before{content:"";position:absolute;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--jglow,oklch(90% .06 150/.8)),transparent);transition:background 1s}
+.jscene{position:relative;transform-style:preserve-3d;transform:rotateY(-12deg) rotateX(5deg);transition:transform 1s var(--ease)}
+.device{position:relative;width:290px;height:590px;border-radius:46px;background:oklch(22% .02 260);padding:12px;box-shadow:inset 0 0 0 2px oklch(42% .02 260),40px 60px 80px -30px oklch(20% .05 60/.45);transform:translateZ(30px)}
+.device .scr{height:100%;border-radius:35px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:linear-gradient(oklch(98% .006 90),oklch(96% .012 85))}
+.device .notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:92px;height:26px;border-radius:20px;background:oklch(22% .02 260);z-index:3}
+.device .bar2{padding:46px 16px 12px;display:flex;gap:10px;align-items:center;background:linear-gradient(oklch(100% 0 0/.0),oklch(100% 0 0/.9)),url(assets/alg-coast.jpg) center/cover;border-bottom:1px solid oklch(90% .01 80)}
+.device .av2{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--clay),oklch(72% .1 70));display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;box-shadow:0 0 0 2px #fff}
+.device .who{font-size:.92rem;font-weight:700;line-height:1.2}
+.device .who small{display:block;font-weight:500;color:var(--ink-2);font-size:.74rem}
+.chat{flex:1;padding:16px 13px;display:flex;flex-direction:column;gap:9px;overflow:hidden;font-size:.85rem;line-height:1.35}
+.m{max-width:84%;padding:9px 12px;border-radius:16px;animation:min .5s var(--ease) both}
 .m.them{background:#fff;box-shadow:0 1px 2px oklch(30% .02 60/.08);align-self:flex-start;border-bottom-left-radius:5px}
 .m.us{background:oklch(89% .07 150);align-self:flex-end;border-bottom-right-radius:5px}
-.m.note{align-self:center;background:none;color:var(--muted);font-size:.74rem;padding:2px}
-.m.card{align-self:stretch;max-width:none;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:12px;align-items:center}
+.m.note{align-self:center;background:none;color:var(--muted);font-size:.72rem;padding:2px}
+.m.card{align-self:stretch;max-width:none;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:11px 13px;display:flex;gap:12px;align-items:center}
 .m.card .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--sage-soft)}
-.m.card b{display:block;font-size:.9rem}
-.m.card span{font-size:.78rem;color:var(--muted)}
+.m.card b{display:block;font-size:.88rem}
+.m.card span{font-size:.76rem;color:var(--muted)}
+.m.typing{display:flex;gap:4px;padding:11px 13px}
+.m.typing i{width:6px;height:6px;border-radius:50%;background:var(--sage-2);opacity:.6;animation:dot 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-3px);opacity:1}}
 @keyframes min{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-.explain{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.explain div{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
-.explain h4{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.explain p{font-size:.98rem}
-.explain .you{background:var(--sage-soft)}
-.jctl{display:flex;gap:10px;margin-top:18px;align-items:center}
-.jctl .btn{padding:.7em 1.2em;font-size:.92rem}
-.prog{flex:1;height:4px;border-radius:4px;background:var(--rule);overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--sage)}
-@media(max-width:940px){.journey{grid-template-columns:1fr}.device-wrap{min-height:500px;order:-1}.device{width:270px;height:480px;transform:rotateY(-8deg) rotateX(4deg)}}
-
+.sys{position:absolute;left:-190px;top:40px;width:220px;transform:translateZ(120px);background:oklch(100% 0 0/.92);backdrop-filter:blur(10px);border-radius:20px;padding:14px;box-shadow:0 30px 60px -20px oklch(20% .05 60/.45);z-index:4}
+.sys .lab{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-2);font-weight:700;display:flex;align-items:center;gap:6px}
+.sys .lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 3px oklch(80% .08 150/.5);animation:live 1.4s infinite}
+@keyframes live{50%{box-shadow:0 0 0 6px oklch(80% .08 150/0)}}
+.sys h4{font-size:.95rem;margin:6px 0 9px}
+.sys .body{animation:min .6s var(--ease) both}
+.wk{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:.58rem;text-align:center;color:var(--muted)}
+.wk i{height:16px;border-radius:4px;background:oklch(94% .01 80)}
+.wk i.b{background:oklch(90% .02 260)}
+.wk i.f{background:oklch(80% .1 150);animation:blink 1.2s ease-in-out 2}
+@keyframes blink{50%{transform:scale(1.15)}}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:.7rem;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--sage-soft);color:var(--sage-2);animation:min .5s var(--ease) both}
+.chips span:nth-child(2){animation-delay:.2s}.chips span:nth-child(3){animation-delay:.4s}
+.tl2{display:flex;gap:10px;align-items:center}
+.tile{width:48px;flex:none;border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 4px 10px -4px oklch(30% .03 60/.4);background:#fff}
+.tile span{display:block;background:oklch(60% .15 28);color:#fff;font-size:.6rem;font-weight:700;padding:2px 0}
+.tile b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.25}
+.tl2 small{color:var(--muted);font-size:.74rem;display:block}
+.meter{height:6px;border-radius:6px;background:oklch(93% .01 80);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--sage);animation:fillm 2s var(--ease) both}
+@keyframes fillm{from{width:0}to{width:100%}}
+.rate{color:oklch(75% .15 80);font-size:1.1rem;letter-spacing:2px}
+.youc{position:absolute;right:-120px;bottom:80px;width:200px;transform:translateZ(90px);background:var(--ink);color:var(--paper);border-radius:20px;padding:13px 15px;box-shadow:0 30px 60px -20px oklch(20% .05 60/.55);z-index:4}
+.youc .lab{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:700}
+.youc p{font-size:.9rem;margin-top:5px;animation:min .6s var(--ease) both}
+.jctl{display:flex;gap:10px;margin-top:16px;align-items:center}
+.jctl .btn{padding:.65em 1.2em;font-size:.9rem}
+@media(max-width:1100px){.sys{left:-130px}.youc{right:-70px}}
+@media(max-width:940px){.journey{grid-template-columns:1fr}.jstage{min-height:600px;order:-1;padding-top:70px}.jscene{transform:rotateY(-6deg) rotateX(3deg)}.device{width:260px;height:520px}.sys{left:-24px;top:-60px;width:190px}.youc{right:-18px;bottom:30px;width:180px}}
+@media(max-width:420px){.sys{left:-8px;width:170px;padding:11px}.youc{right:-8px;width:160px}.device{width:240px;height:500px}}
+/* rich automated phone */
+.r .dscr{background:url(assets/alg-sunset.jpg) center/cover}
+.r .dscr::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(20% .03 40/.05),oklch(20% .03 40/.35));z-index:0}
+.r .dscr>*{position:relative;z-index:1}
+.r .dscr .clk{color:#fff;position:absolute}
+.r .dscr .badge{position:absolute}
+.r .dn{background:oklch(100% 0 0/.82);backdrop-filter:blur(10px)}
+.r .dn.old{opacity:.92;transform:scale(.96)}
+.rich{background:oklch(100% 0 0/.86);backdrop-filter:blur(12px);border-radius:18px;padding:11px;box-shadow:0 14px 30px -12px oklch(20% .05 40/.5);animation:dn .7s var(--ease) both;font-size:.76rem;line-height:1.3}
+.rich .rh{display:flex;align-items:center;gap:7px;font-weight:700;font-size:.8rem;margin-bottom:8px}
+.rich .rh i{width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff;font-style:normal;font-size:.66rem;display:grid;place-items:center}
+.rich .rh small{margin-left:auto;font-weight:500;color:var(--muted);font-size:.66rem}
+.av{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.62rem;position:relative}
+.av.ok::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--sage);font-size:.5rem;display:grid;place-items:center;box-shadow:0 0 0 1.5px #fff}
+.a1{background:oklch(66% .11 45)}.a2{background:oklch(60% .1 280)}.a3{background:oklch(62% .1 150)}.a4{background:oklch(68% .12 80)}.a5{background:oklch(60% .12 10)}
+.crow{display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1px solid oklch(92% .01 80)}
+.crow:first-of-type{border-top:0}
+.crow b{font-size:.74rem}
+.crow span.q{display:block;color:var(--muted);font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.mv{display:flex;align-items:center;gap:6px;padding:5px 0}
+.mv .sl{padding:3px 7px;border-radius:7px;font-weight:700;font-size:.66rem}
+.mv .from{background:oklch(93% .01 80);color:var(--muted);text-decoration:line-through}
+.mv .to{background:oklch(88% .08 150);color:var(--sage-2)}
+.avs{display:flex;gap:4px;margin:4px 0 6px}
+.rbub{background:oklch(90% .06 150);border-radius:12px 12px 12px 4px;padding:7px 9px;margin-bottom:7px}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:4px 10px;font-weight:700;font-size:.66rem}
+.bk{display:flex;gap:10px;align-items:center}
+.tile{width:46px;flex:none;border-radius:11px;overflow:hidden;text-align:center;box-shadow:0 4px 10px -4px oklch(30% .03 60/.4);background:#fff}
+.tile span{display:block;background:oklch(60% .15 28);color:#fff;font-size:.58rem;font-weight:700;padding:2px 0}
+.tile b{display:block;font-family:var(--display);font-size:1.4rem;line-height:1.3}
+@media(max-width:860px){.rich{padding:8px;font-size:.66rem}.rich .rh{font-size:.7rem;flex-wrap:wrap}.rich .rh small{display:none}.bk{flex-direction:column;align-items:flex-start;gap:5px}.crow span.q{max-width:78px}.mv{flex-wrap:wrap}.avs .av:nth-child(n+4){display:none}.rbub{font-size:.64rem}}
 /* CALCULATOR */
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .panel{background:#fff;border-radius:28px;padding:30px clamp(22px,3vw,38px);box-shadow:var(--shadow)}
@@ -503,26 +566,23 @@ footer a{color:var(--ink-2)}
     <div class="sec-head rv">
       <p class="eyebrow">How it runs</p>
       <h2>Follow one client <em>from message to rebooking.</em></h2>
-      <p>This is an example with an invented client, Sofia, booking a session with a practitioner. Tap any step, or let it play.</p>
+      <p>Sofia is an invented example: a new client booking with a practitioner. Tap any step, or let it play.</p>
     </div>
     <div class="journey">
       <div class="rv">
-        <div class="path" id="path"><span class="fill" id="fill"></span></div>
-        <div class="explain">
-          <div><h4>What the system does</h4><p id="sysTxt"></p></div>
-          <div class="you"><h4>What you do</h4><p id="youTxt"></p></div>
-        </div>
-        <div class="jctl">
-          <button class="btn btn-ghost" id="play" type="button">Pause</button>
-          <div class="prog"><i id="prog"></i></div>
-        </div>
+        <div class="steps" id="path"></div>
+        <div class="jctl"><button class="btn btn-ghost" id="play" type="button">Pause</button></div>
       </div>
-      <div class="device-wrap rv">
-        <div class="device"><div class="scr">
-          <span class="notch"></span>
-          <div class="bar"><span class="av">S</span><div class="who">Sofia<small id="when">23:07</small></div></div>
-          <div class="chat" id="chat" aria-live="polite"></div>
-        </div></div>
+      <div class="jstage rv" id="jstage">
+        <div class="jscene" id="jscene">
+          <div class="device"><div class="scr">
+            <span class="notch"></span>
+            <div class="bar2"><span class="av2">S</span><div class="who">Sofia<small id="when">23:07</small></div></div>
+            <div class="chat" id="chat" aria-live="polite"></div>
+          </div></div>
+          <div class="sys"><span class="lab">The system</span><h4 id="sysT"></h4><div class="body" id="sysB"></div></div>
+          <div class="youc"><span class="lab">You</span><p id="youTxt"></p></div>
+        </div>
       </div>
     </div>
   </div>
@@ -709,25 +769,42 @@ footer a{color:var(--ink-2)}
   }
 
   /* before / after: one day, two phones */
+  const RICH=[
+    `<div class="rh"><i>✓</i>3 messages answered<small>overnight</small></div>
+     <div class="crow"><span class="av a1">AN</span><span><b>Ana</b><span class="q">"Yes, Thursday works for me"</span></span></div>
+     <div class="crow"><span class="av a2">JO</span><span><b>Joana</b><span class="q">"Thank you, see you Friday"</span></span></div>
+     <div class="crow"><span class="av a3">MI</span><span><b>Miguel</b><span class="q">"Perfect, booked!"</span></span></div>`,
+    `<div class="rh"><i>✓</i>2 clients rescheduled<small>12:02</small></div>
+     <div class="mv"><span class="av a2">JO</span><span class="sl from">Tue 12:00</span>→<span class="sl to">Thu 15:00</span></div>
+     <div class="mv"><span class="av a4">RI</span><span class="sl from">Tue 13:30</span>→<span class="sl to">Fri 10:00</span></div>`,
+    `<div class="rh"><i>✓</i>Everyone showed up<small>today</small></div>
+     <div class="avs"><span class="av ok a1">AN</span><span class="av ok a3">MI</span><span class="av ok a5">CL</span><span class="av ok a2">JO</span><span class="av ok a4">RI</span></div>
+     <span style="color:var(--muted)">Reminders went out yesterday at 18:00</span>`,
+    `<div class="rh"><i>✓</i>6 check-ins sent<small>19:30</small></div>
+     <div class="rbub">Hi Marta, how have you been feeling since last week?</div>
+     <span class="pill">Book again</span> <span style="color:var(--muted);font-size:.66rem">2 already rebooked</span>`,
+    `<div class="rh"><i>✓</i>New client booked<small>22:51</small></div>
+     <div class="bk"><div class="tile"><span>THU</span><b>10</b></div><div><b style="font-size:.84rem">Sofia, 10:30</b><br><span style="color:var(--muted)">First session, 75 min. Booked while you were asleep 🌙</span></div></div>`
+  ];
   const D=[
     {t:'07:40',hr:7+40/60,
-     L:['💬','3 unread messages','Reply before your first client?',0],R:['✓','3 messages answered','Overnight, in your tone'],
+     L:['💬','3 unread messages','Reply before your first client?',0],R:['💬','3 messages answered'],
      cL:'Answering three messages before your first client walks in.',cR:'Coffee. The three messages were answered last night.',hL:.5,xL:0,xR:0,unL:3,
      sky:'linear-gradient(180deg,oklch(90% .06 75),oklch(96% .025 85))',sun:'oklch(93% .13 85/.9)',sunY:'48%'},
     {t:'12:15',hr:12.25,
-     L:['📅','2 people need to move','Back and forth over lunch',0],R:['✓','2 clients rescheduled','They picked a free slot'],
+     L:['📅','2 people need to move','Back and forth over lunch',0],R:['📅','2 clients rescheduled'],
      cL:'Lunch goes on rescheduling two people who can\'t make it.',cR:'Lunch. Two clients moved themselves to a free slot.',hL:1.25,xL:0,xR:0,unL:5,
      sky:'linear-gradient(180deg,oklch(88% .05 230),oklch(97% .015 90))',sun:'oklch(97% .08 95/.9)',sunY:'-10%'},
     {t:'16:00',hr:16,
-     L:['⚠️','No-show at 16:00','Nobody reminded them',1],R:['✓','Everyone showed up','Reminder went out yesterday'],
+     L:['⚠️','No-show at 16:00','Nobody reminded them',1],R:['🔔','Everyone showed up'],
      cL:'Someone didn\'t show up. Nobody reminded them.',cR:'Everyone shows up. The reminder went out yesterday.',hL:1.75,xL:1,xR:0,unL:6,
      sky:'linear-gradient(180deg,oklch(86% .06 70),oklch(95% .03 75))',sun:'oklch(90% .13 70/.85)',sunY:'20%'},
     {t:'19:30',hr:19.5,
-     L:['📝','Follow-ups not sent','Maybe tomorrow',0],R:['✓','6 check-ins sent','With a link to rebook'],
+     L:['📝','Follow-ups not sent','Maybe tomorrow',0],R:['🌿','6 check-ins sent'],
      cL:'You meant to check in on last week\'s clients. You didn\'t.',cR:'Last week\'s clients got a kind check-in and a link to rebook.',hL:2.75,xL:1,xR:0,unL:9,
      sky:'linear-gradient(180deg,oklch(62% .09 300),oklch(82% .09 45))',sun:'oklch(80% .15 45/.85)',sunY:'62%',dark:1},
     {t:'22:50',hr:22+50/60,
-     L:['🌙','New client, unanswered','They booked somewhere else',1],R:['✓','Booked: Thu 10:30','While you were asleep'],
+     L:['🌙','New client, unanswered','They booked somewhere else',1],R:['📅','Sofia booked Thu 10:30'],
      cL:'A new client asks about Thursday. You see it in the morning. They\'ve booked somewhere else.',cR:'You\'re asleep. The new client got a reply and booked Thursday at 10:30.',hL:3.5,xL:2,xR:1,unL:12,
      sky:'linear-gradient(180deg,oklch(28% .05 262),oklch(40% .06 275))',sun:'oklch(85% .04 260/.35)',sunY:'8%',dark:2}
   ];
@@ -735,27 +812,29 @@ footer a{color:var(--ink-2)}
   const tk=$('ticks');for(let i=0;i<12;i++){const a=i*30*Math.PI/180;const l=document.createElementNS('http://www.w3.org/2000/svg','line');
     l.setAttribute('x1',85+Math.sin(a)*70);l.setAttribute('y1',85-Math.cos(a)*70);l.setAttribute('x2',85+Math.sin(a)*(i%3?64:58));l.setAttribute('y2',85-Math.cos(a)*(i%3?64:58));tk.appendChild(l);}
   function note(n,cls){const d=document.createElement('div');d.className='dn'+(cls||'');
-    d.innerHTML=`<span class="ic">${n[0]}</span><span><b></b><small></small></span>`;d.querySelector('b').textContent=n[1];d.querySelector('small').textContent=n[2];return d;}
+    d.innerHTML=`<span class="ic">${n[0]}</span><span><b></b>${n[2]?'<small></small>':''}</span>`;d.querySelector('b').textContent=n[1];if(n[2])d.querySelector('small').textContent=n[2];return d;}
   let dI=-1;
   function showDay(i){
     const s=D[i];dI=i;
     dayBox.style.setProperty('--sky',s.sky);dayBox.style.setProperty('--sun',s.sun);dayBox.style.setProperty('--sunY',s.sunY);
-    dayBox.style.setProperty('--dink',s.dark?'oklch(97% .01 85)':'');dayBox.style.setProperty('--dmuted',s.dark?'oklch(90% .02 85/.8)':'');
-    if(!s.dark){dayBox.style.removeProperty('--dink');dayBox.style.removeProperty('--dmuted');}
+    if(s.dark){dayBox.style.setProperty('--dink','oklch(97% .01 85)');dayBox.style.setProperty('--dmuted','oklch(90% .02 85/.8)');}
+    else{dayBox.style.removeProperty('--dink');dayBox.style.removeProperty('--dmuted');}
     $('dTime').textContent=s.t;$('clkL').textContent=s.t;$('clkR').textContent=s.t;
-    $('hHand').style.transform=`rotate(${(s.hr%12)*30}deg)`;$('mHand').style.transform=`rotate(${(s.hr*60%60)*6+ Math.floor(s.hr)*360}deg)`;
-    ['L','R'].forEach(side=>{const ph=$('ph'+side);ph.querySelectorAll('.dn').forEach(n=>n.remove());
-      for(let k=i;k>=0;k--){const n=note(D[k][side],(k<i?' old':'')+(side==='L'&&D[k].L[3]?' bad':''));
-        if(k<i)n.style.animation='none';ph.appendChild(n);if(ph.querySelectorAll('.dn').length>=4)break;}});
+    $('hHand').style.transform=`rotate(${(s.hr%12)*30}deg)`;$('mHand').style.transform=`rotate(${(s.hr*60%60)*6+Math.floor(s.hr)*360}deg)`;
+    const pL=$('phL');pL.querySelectorAll('.dn').forEach(n=>n.remove());
+    for(let k=i;k>=0&&i-k<4;k--){const n=note(D[k].L,(k<i?' old':'')+(D[k].L[3]?' bad':''));if(k<i)n.style.animation='none';pL.appendChild(n);}
+    const pR=$('phR');pR.querySelectorAll('.dn,.rich').forEach(n=>n.remove());
+    const rc=document.createElement('div');rc.className='rich';rc.innerHTML=RICH[i];pR.appendChild(rc);
+    for(let k=i-1;k>=0&&i-k<4;k--){const n=note(D[k].R,' old');n.style.animation='none';pR.appendChild(n);}
     $('capL').textContent=s.cL;$('capR').textContent=s.cR;
-    $('bdL').textContent=s.unL;$('bdR').textContent=i+1;
-    ['bdL','bdR'].forEach(b=>{$(b).classList.remove('bump');void $(b).offsetWidth;$(b).classList.add('bump');});
+    $('bdL').textContent=s.unL;$('bdR').textContent='✓';
+    $('bdL').classList.remove('bump');void $('bdL').offsetWidth;$('bdL').classList.add('bump');
     $('hL').textContent=s.hL+' h';$('hR').textContent='0 h';$('xL').textContent=s.xL;$('xR').textContent=s.xR+1;
     scrub.value=i;scrub.style.setProperty('--p',(i/4*100)+'%');
   }
   let dTimer=null,dPlaying=!reduce;
-  function dStart(){clearInterval(dTimer);dPlaying=true;$('dPlay').textContent='Pause';dTimer=setInterval(()=>showDay((dI+1)%D.length),2600);}
-  function dStop(){clearInterval(dTimer);dPlaying=false;$('dPlay').textContent='Play';}
+  function dStart(){clearInterval(dTimer);dPlaying=true;$('dPlay').textContent='Pause';dTimer=setInterval(()=>showDay((dI+1)%D.length),6500);}
+  function dStop(){clearInterval(dTimer);dTimer=null;dPlaying=false;$('dPlay').textContent='Play';}
   $('dPlay').addEventListener('click',()=>{dPlaying?dStop():dStart();});
   scrub.addEventListener('input',()=>{dStop();showDay(+scrub.value);step('compare-scrubbed',1);});
   showDay(0);
@@ -765,61 +844,72 @@ footer a{color:var(--ink-2)}
 
   /* journey */
   const J=[
-    {t:'23:07',title:'A message arrives',sub:'Late, while you sleep',
-     sys:'Reads the message, checks your real availability and your rules for new clients.',
+    {t:'23:07',ic:'💬',title:'A message arrives',sub:'Late, while you sleep',glow:'oklch(88% .06 260/.7)',
+     sys:'Reads it and checks your diary',vis:`<div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><i class="b"></i><i></i><i class="b"></i><i class="f"></i><i class="b"></i><i></i><i class="b"></i><i></i><i class="f"></i><i></i></div>`,
      you:'Nothing. You are asleep.',
      chat:[['them','Hi! I found you on Instagram. Do you have anything Thursday? It would be my first session.']]},
-    {t:'23:08',title:'Answered in a minute',sub:'In your tone, with your prices',
-     sys:'Replies like you would, offers your free Thursday slots and answers the first-session question.',
+    {t:'23:08',ic:'✍️',title:'Answered in a minute',sub:'In your tone, with your details',glow:'oklch(90% .07 150/.8)',
+     sys:'Writes back the way you would',vis:`<div class="chips"><span>Warm</span><span>Your prices</span><span>First-session info</span></div>`,
      you:'Nothing. You get a quiet ping in the morning.',
      chat:[['them','Hi! I found you on Instagram. Do you have anything Thursday? It would be my first session.'],['us','Hi Sofia, lovely to hear from you. Thursday I have 10:30 or 16:00. The first session is 75 minutes. Which suits you?'],['them','10:30 please!']]},
-    {t:'23:09',title:'Booked into your calendar',sub:'No back and forth',
-     sys:'Books 10:30 in your calendar, sends Sofia the confirmation and your intake form.',
+    {t:'23:09',ic:'📅',title:'Booked into your calendar',sub:'No back and forth',glow:'oklch(90% .08 140/.8)',
+     sys:'Books it and sends the intake form',vis:`<div class="tl2"><div class="tile"><span>THU</span><b>10</b></div><div><b>10:30, 75 min</b><small>Intake form sent ✓</small></div></div>`,
      you:'Glance at your calendar with your coffee.',
-     chat:[['us','Lovely, you are booked for Thursday 10:30. Here is a short form so I can prepare for you.'],['card','📅','Thursday, 10:30','First session, 75 min'],['note','Adam got a ping: new client booked']]},
-    {t:'Wed 18:00',title:'Reminder the day before',sub:'So the slot is not empty',
-     sys:'Sends a warm reminder with the address and an easy way to move the time if needed.',
+     chat:[['us','Lovely, you are booked for Thursday 10:30. Here is a short form so I can prepare for you.'],['card','📅','Thursday, 10:30','First session, 75 min'],['note','You got a ping: new client booked']]},
+    {t:'Wed 18:00',ic:'🔔',title:'Reminder the day before',sub:'So the slot is not empty',glow:'oklch(91% .08 85/.8)',
+     sys:'Sends a warm reminder',vis:`<div class="tl2"><div class="tile"><span>WED</span><b>18</b></div><div><b>Reminder sent</b><small>Address, parking, easy reschedule</small></div></div><div class="meter"><i></i></div>`,
      you:'Nothing. No chasing.',
      chat:[['us','Hi Sofia, a little reminder for tomorrow at 10:30. Here is how to find me. If anything changes, just reply here.'],['them','Thank you, see you tomorrow!']]},
-    {t:'Thu 18:30',title:'Aftercare and follow-up',sub:'The part everyone forgets',
-     sys:'Sends your aftercare notes after the session and checks in a few days later.',
+    {t:'Thu 18:30',ic:'🌿',title:'Aftercare and follow-up',sub:'The part everyone forgets',glow:'oklch(90% .07 150/.8)',
+     sys:'Sends your aftercare notes',vis:`<div class="chips"><span>Aftercare notes</span><span>Check-in on Monday</span></div>`,
      you:'Have the session. That is the work only you can do.',
      chat:[['us','Thank you for today, Sofia. Here are the notes we talked about. Drink plenty of water this evening.'],['card','🌿','Aftercare sent','Check-in planned for Monday']]},
-    {t:'Mon 10:00',title:'Rebooking, gently',sub:'Clients come back',
-     sys:'Checks in, offers your next free slots and asks for a review when the moment is right.',
+    {t:'Mon 10:00',ic:'⭐',title:'Rebooking, gently',sub:'Clients come back',glow:'oklch(91% .09 80/.8)',
+     sys:'Checks in and offers a next slot',vis:`<div class="rate">★★★★★</div><div class="tl2" style="margin-top:6px"><div class="tile"><span>THU</span><b>10</b></div><div><b>Booked again</b><small>Review requested</small></div></div>`,
      you:'Approve anything unusual with one tap.',
-     chat:[['us','Hi Sofia, how have you been feeling since Thursday? If you would like a follow-up session, I have Thursday at 10:30 again.'],['them','Yes please, same time works!'],['card','✓','Booked again','Thursday, 10:30']]}
+     chat:[['us','Hi Sofia, how have you been feeling since Thursday? If you would like a follow-up, I have Thursday at 10:30 again.'],['them','Yes please, same time works!'],['card','✓','Booked again','Thursday, 10:30']]}
   ];
-  const path=$('path'),chat=$('chat'),when=$('when'),fill=$('fill'),prog=$('prog');
+  const path=$('path'),chat=$('chat'),when=$('when'),jstage=$('jstage');
   J.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='st';
-    b.innerHTML=`<span class="n">${i+1}</span><span><strong>${s.title}</strong><small>${s.sub}</small></span>`;
+    b.innerHTML=`<span class="sttop"><span class="ic">${s.ic}</span><span><strong>${s.title}</strong><small>${s.sub}</small></span><span class="n">${i+1}</span></span>
+      <span class="more"><div><p><b>The system:</b> ${s.sys}.</p><p class="you"><b>You:</b> ${s.you}</p></div></span><span class="bar"></span>`;
     b.addEventListener('click',()=>{go(i);stop();step('journey-click-'+(i+1),i+1);});path.appendChild(b);});
   const btns=[...path.querySelectorAll('.st')];
-  let cur=0,timer=null,playing=!reduce,t0=0;const DUR=5200;
-  function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+  let cur=0,playing=!reduce,t0=0,tok=0;const DUR=7000;
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  function msg(m){const d=document.createElement('div');
+    if(m[0]==='card'){d.className='m card';d.innerHTML=`<span class="ic">${m[1]}</span><span><b>${esc(m[2])}</b><span>${esc(m[3])}</span></span>`;}
+    else{d.className='m '+m[0];d.textContent=m[1];}return d;}
   function go(i){
-    cur=i;const s=J[i];when.textContent=s.t;
-    btns.forEach((b,k)=>b.classList.toggle('on',k===i));
-    const a=btns[0].offsetTop+26,bb=btns[i].offsetTop+26;fill.style.top=a+'px';fill.style.height=(bb-a)+'px';
-    $('sysTxt').textContent=s.sys;$('youTxt').textContent=s.you;
+    cur=i;const s=J[i];const my=++tok;when.textContent=s.t;
+    btns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.querySelector('.bar').style.width='0';});
+    $('sysT').textContent=s.sys;const sb=$('sysB');sb.innerHTML=s.vis;sb.style.animation='none';void sb.offsetWidth;sb.style.animation='';
+    const yp=$('youTxt');yp.textContent=s.you;yp.style.animation='none';void yp.offsetWidth;yp.style.animation='';
+    jstage.style.setProperty('--jglow',s.glow);
     chat.innerHTML='';
-    s.chat.forEach((m,k)=>{const d=document.createElement('div');
-      if(m[0]==='card'){d.className='m card';d.innerHTML=`<span class="ic">${m[1]}</span><span><b>${esc(m[2])}</b><span>${esc(m[3])}</span></span>`;}
-      else{d.className='m '+m[0];d.textContent=m[1];}
-      d.style.animationDelay=(k*0.45)+'s';chat.appendChild(d);});
+    let delay=0;
+    s.chat.forEach((m,k)=>{
+      if(m[0]==='us'&&!reduce){const at=delay;setTimeout(()=>{if(my!==tok)return;const ty=document.createElement('div');ty.className='m us typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);
+        setTimeout(()=>{if(my!==tok)return;ty.replaceWith(msg(m));},900);},at);delay+=1500;}
+      else{const at=delay;setTimeout(()=>{if(my!==tok)return;chat.appendChild(msg(m));},at);delay+=reduce?0:700;}
+    });
     t0=performance.now();
   }
   function tick(now){
-    if(playing){const p=Math.min(1,(now-t0)/DUR);prog.style.width=(p*100)+'%';
+    if(playing){const p=Math.min(1,(now-t0)/DUR);btns[cur].querySelector('.bar').style.width=(p*100)+'%';
       if(p>=1){go((cur+1)%J.length);}}
     requestAnimationFrame(tick);
   }
-  function stop(){playing=false;$('play').textContent='Play';prog.style.width='0%';}
+  function stop(){playing=false;$('play').textContent='Play';btns.forEach(b=>b.querySelector('.bar').style.width='0');}
   $('play').addEventListener('click',()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';t0=performance.now();});
   go(0);if(reduce){stop();}requestAnimationFrame(tick);
-  /* only autoplay while visible */
   new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&playing){playing=false;$('play').dataset.auto='1';$('play').textContent='Play';}
     else if(e.isIntersecting&&$('play').dataset.auto==='1'){playing=true;$('play').dataset.auto='';$('play').textContent='Pause';t0=performance.now();}}),{threshold:.3}).observe($('journey'));
+  if(!reduce&&matchMedia('(pointer:fine)').matches){
+    jstage.addEventListener('pointermove',e=>{const r=jstage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      $('jscene').style.transform=`rotateY(${-12+x*14}deg) rotateX(${5-y*8}deg)`;});
+    jstage.addEventListener('pointerleave',()=>$('jscene').style.transform='');
+  }
 
   /* calculator */
   const F={val:v=>'€'+v,ns:v=>v,miss:v=>v,lapse:v=>v,msgs:v=>v,mins:v=>v+' min'};
