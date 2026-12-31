@@ -1,0 +1,37 @@
+/* Healers Portal questionnaire: garden doorway look. Loaded after intake.css.
+   First version, Brigitte has the final say on the look. */
+:root:root:root {
+  --limestone: #EDF1E4; --card: #FBFCF6; --card-2: #DDE4CF; --basalt: #26331F;
+  --ink: #26331F; --muted: #536049; --faint: #66715C; --line: #C9D3B8;
+  --atlantic: #38592F; --atlantic-soft: #DCE8CC; --on-accent: #FBFCF6;
+  --clay: #A2452C; --clay-soft: #F3DDD2; color-scheme: light;
+}
+body, .opt, .field, .btn, .link { font-family: Figtree, "Helvetica Neue", Arial, sans-serif; }
+.brand { font: 400 18px Marcellus, Georgia, serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.count { font: 500 14px Figtree, sans-serif; }
+h1, h2 { font-family: Marcellus, Georgia, serif; font-weight: 400; letter-spacing: 0; }
+h1 { font-size: clamp(31px, 8vw, 42px); line-height: 1.16; }
+h1 em { font-style: normal; color: var(--atlantic); }
+h2 { font-size: clamp(24px, 6.2vw, 30px); line-height: 1.26; }
+.eyebrow { font: 600 14px Figtree, sans-serif; letter-spacing: 0; text-transform: none; color: var(--clay); }
+.rrow .rl { font: 600 13px Figtree, sans-serif; letter-spacing: 0; text-transform: none; }
+.sig, .quote { font-family: Marcellus, Georgia, serif; font-style: normal; }
+.hint { font-size: 15px; }
+.track { height: 5px; border-radius: 5px; }
+.opt { border-radius: 12px; }
+.field { border-radius: 12px; }
+textarea.field { min-height: 170px; }
+.btn { border-radius: 999px; }
+/* The doorway: sun over a path, shown on the first and last screens */
+.calcada {
+  width: 74px; height: 94px; margin: 14px 0 0 7px; opacity: 1; flex: none;
+  border-radius: 999px 999px 6px 6px; box-shadow: 0 0 0 6px var(--card), 0 0 0 7px var(--line);
+  background:
+    radial-gradient(circle at 50% 44%, #FFF3BF 0 11px, transparent 12px),
+    radial-gradient(ellipse 58px 29px at 18% 88%, #5F8450 0 99%, transparent),
+    radial-gradient(ellipse 64px 34px at 88% 92%, #42663A 0 99%, transparent),
+    linear-gradient(#F0B98C, #F7DDA8 62%, #8BA873 63%);
+}
+.calcada + .stage { padding-top: 24px; }
+.calcada:not([hidden]) + .stage .stack { margin-top: 12px !important; }
+.muted:empty { display: none; }
