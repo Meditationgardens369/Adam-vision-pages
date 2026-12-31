@@ -3,6 +3,7 @@ window.INTAKE = {
   "name": "Mirka",
   "nameFrom": null,
   "business": "Healers Portal guest",
+  "voiceBucket": "hp-voice",
   "brand": "Healers Portal",
   "sign": "Adam and Brigitte",
   "headline": "hours",
@@ -12,7 +13,7 @@ window.INTAKE = {
       "type": "text",
       "short": "What you do",
       "q": "When someone asks what you do, what do you tell them?",
-      "hint": "Easier to talk? Tap the microphone on your phone keyboard and just say it."
+      "hint": "Tap the button and just talk, or type if you prefer."
     },
     {
       "id": "origin",
@@ -22,9 +23,23 @@ window.INTAKE = {
       "hint": "Share only what you are happy to share."
     },
     {
+      "id": "experience",
+      "type": "text",
+      "short": "Experience",
+      "q": "What have you done before this that shaped how you work today?",
+      "hint": "Jobs, places, people. Start wherever you like."
+    },
+    {
+      "id": "studied",
+      "type": "text",
+      "short": "Studies and training",
+      "q": "What have you studied or trained in?",
+      "hint": "Courses, programmes, teachers. Which of them do you still use the most?"
+    },
+    {
       "id": "own1",
       "type": "text",
-      "short": "Pinheiros and her part",
+      "short": "Pinheiros and you",
       "q": "How did you come to Pinheiros, and what do you love doing there?",
       "hint": "Tell me too how you would like me to describe the project. Share only what you are comfortable with."
     },
@@ -43,11 +58,18 @@ window.INTAKE = {
       "hint": "Even if it is something people do not like to hear."
     },
     {
-      "id": "change",
+      "id": "expertise",
       "type": "text",
-      "short": "A change to remember",
-      "q": "Tell me about someone whose change you will never forget.",
-      "hint": "No names, and nothing that would tell people who it was."
+      "short": "Expertise",
+      "q": "What are you really good at, that people come to you for?",
+      "hint": "Now is not the time to be modest."
+    },
+    {
+      "id": "results",
+      "type": "text",
+      "short": "Results",
+      "q": "What results have you seen from your work?",
+      "hint": "Tell me about one that stayed with you: how things were before, and what was different after. No names."
     },
     {
       "id": "asked",
@@ -89,19 +111,7 @@ window.INTAKE = {
       "type": "text",
       "short": "Details to get right",
       "q": "What should I get exactly right about you?",
-      "hint": "Your full name, your title, your training, the language you feel most yourself in, and the page you want people to find."
-    },
-    {
-      "id": "place",
-      "type": "one",
-      "short": "Where",
-      "q": "Where would you like to talk?",
-      "hint": "",
-      "opts": [
-        "In our garden studio",
-        "On Zoom",
-        "Either is good"
-      ]
+      "hint": "Your full name, your title, the language you feel most yourself in, and the page you want people to find."
     },
     {
       "id": "camera",
@@ -115,29 +125,15 @@ window.INTAKE = {
         "A bit nervous",
         "I have never done it"
       ]
-    },
-    {
-      "id": "hope",
-      "type": "many",
-      "short": "What you hope for",
-      "q": "What would make this worth it for you?",
-      "hint": "Tap all that apply.",
-      "opts": [
-        "More people find my work",
-        "Short videos I can use myself",
-        "Sharing a message I care about",
-        "A good conversation",
-        "Meeting other healers"
-      ]
     }
   ],
   "greeting": "Hi Mirka",
   "introTitle": "A few questions, <em>so our conversation can go somewhere good.</em>",
-  "introNote": "I want to ask you about things that matter to you. A few words is enough, and you can skip anything.",
+  "introNote": "I want to ask you about things that matter to you. You can talk or type, and skip anything.",
   "ui": {
-    "howLong": "15 questions, 10 to 15 minutes. You can stop and carry on later on the same phone.",
+    "howLong": "16 questions, 10 to 15 minutes. You can stop and carry on later on the same phone.",
     "resume": "",
-    "private": "Only Adam and Brigitte read your answers. We won't publish them.",
+    "private": "Only Adam and Brigitte see your answers. We won't publish them.",
     "reviewTitle": "That is everything. Have a look, then send it.",
     "sendNote": "It goes only to Adam and Brigitte.",
     "send": "Send my answers",

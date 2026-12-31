@@ -1,10 +1,10 @@
-/* Healers Portal questionnaire: garden doorway look. Loaded after intake.css.
+/* Healers Portal questionnaire: colours from the temporary logo. Loaded after intake.css.
    First version, Brigitte has the final say on the look. */
 :root:root:root {
-  --limestone: #EDF1E4; --card: #FBFCF6; --card-2: #DDE4CF; --basalt: #26331F;
-  --ink: #26331F; --muted: #536049; --faint: #66715C; --line: #C9D3B8;
-  --atlantic: #38592F; --atlantic-soft: #DCE8CC; --on-accent: #FBFCF6;
-  --clay: #A2452C; --clay-soft: #F3DDD2; color-scheme: light;
+  --limestone: #FEF7F0; --card: #FFFFFF; --card-2: #EFE6D8; --basalt: #1F3B34;
+  --ink: #1F3B34; --muted: #51635C; --faint: #64736D; --line: #DFD3C0;
+  --atlantic: #21443B; --atlantic-soft: #E4ECE4; --on-accent: #FFFFFF;
+  --clay: #8A5F1C; --clay-soft: #F3E7D0; color-scheme: light;
 }
 body, .opt, .field, .btn, .link { font-family: Figtree, "Helvetica Neue", Arial, sans-serif; }
 .brand { font: 400 18px Marcellus, Georgia, serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
@@ -22,16 +22,24 @@ h2 { font-size: clamp(24px, 6.2vw, 30px); line-height: 1.26; }
 .field { border-radius: 12px; }
 textarea.field { min-height: 170px; }
 .btn { border-radius: 999px; }
-/* The doorway: sun over a path, shown on the first and last screens */
-.calcada {
-  width: 74px; height: 94px; margin: 14px 0 0 7px; opacity: 1; flex: none;
-  border-radius: 999px 999px 6px 6px; box-shadow: 0 0 0 6px var(--card), 0 0 0 7px var(--line);
-  background:
-    radial-gradient(circle at 50% 44%, #FFF3BF 0 11px, transparent 12px),
-    radial-gradient(ellipse 58px 29px at 18% 88%, #5F8450 0 99%, transparent),
-    radial-gradient(ellipse 64px 34px at 88% 92%, #42663A 0 99%, transparent),
-    linear-gradient(#F0B98C, #F7DDA8 62%, #8BA873 63%);
-}
+/* Temporary logo (Adam, 31 Dec 2026), shown on the first and last screens */
+.calcada { width: 176px; height: 155px; margin: 0; opacity: 1; flex: none; background: url(logo.webp) center / contain no-repeat; }
 .calcada + .stage { padding-top: 24px; }
+.calcada:not([hidden]) + .stage { padding-top: 16px; }
 .calcada:not([hidden]) + .stage .stack { margin-top: 12px !important; }
+.top:has(~ .calcada:not([hidden])) { display: none; }
 .muted:empty { display: none; }
+/* Talk button */
+.talk { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 64px; border: 0; border-radius: 999px; cursor: pointer; background: var(--atlantic); color: var(--on-accent); font: 600 18px Figtree, sans-serif; font-variant-numeric: tabular-nums; }
+.talk .dot { width: 14px; height: 14px; border-radius: 50%; background: #E0B66B; }
+.talk.on { background: #A2452C; }
+.talk.on .dot { border-radius: 3px; background: #fff; }
+.talk:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.voice audio { width: 100%; margin-top: 4px; }
+.vsaved { margin: 0 0 6px; font-weight: 600; color: var(--atlantic); }
+.vrow { display: flex; gap: 22px; }
+.vmsg { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.vmsg:empty { display: none; }
+.voice + textarea.field { min-height: 96px; }
+.voice + textarea.field::placeholder { color: var(--faint); opacity: 1; }
+body.recording .actions, body.recording textarea.field { visibility: hidden; }

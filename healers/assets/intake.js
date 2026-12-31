@@ -78,7 +78,124 @@
 
   /* ---------------- State ---------------- */
   var STORAGE = 'questions-' + PROSPECT + '-v2';
-  var state = { step: 0, answers: {}, text: {} };
+  var state = { step: 0, answers: {}, text: {}, voice: {} };
+
+  /* ---------------- Voice answers (Healers Portal addition) ----------------
+     A recording stays on the guest's own device (IndexedDB) until they press send, then it goes
+     to the private, upload-only bucket below. state.voice[id] = { secs, type, path once uploaded }. */
+  var BUCKET = C.voiceBucket || '';
+  var blobs = {};
+  var liveRec = null;
+  function canRecord() { return !!(BUCKET && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+  function audioType() {
+    var c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+    for (var i = 0; i < c.length; i++) { if (MediaRecorder.isTypeSupported(c[i])) { return c[i]; } }
+    return '';
+  }
+  function clock(n) { return Math.floor(n / 60) + ':' + ('0' + Math.floor(n % 60)).slice(-2); }
+  function store(mode, fn) {
+    return new Promise(function (ok, bad) {
+      var o = indexedDB.open('hp-voice', 1);
+      o.onupgradeneeded = function () { o.result.createObjectStore('v'); };
+      o.onerror = function () { bad(o.error); };
+      o.onsuccess = function () {
+        var tx = o.result.transaction('v', mode), q = fn(tx.objectStore('v'));
+        tx.oncomplete = function () { o.result.close(); ok(q && q.result); };
+        tx.onerror = tx.onabort = function () { o.result.close(); bad(tx.error); };
+      };
+    });
+  }
+  function vkey(id) { return PROSPECT + '/' + id; }
+  // Bytes, not a Blob: older iPhones cannot keep a Blob in IndexedDB.
+  function keepVoice(id, blob, secs) {
+    blobs[id] = blob; state.voice[id] = { secs: secs, type: (blob.type || 'audio/webm').split(';')[0] }; save();
+    return blob.arrayBuffer().then(function (b) { return store('readwrite', function (st) { return st.put(b, vkey(id)); }); }).catch(function () { /* still in memory */ });
+  }
+  function dropVoice(id) {
+    delete blobs[id]; delete state.voice[id]; save();
+    return store('readwrite', function (st) { return st.delete(vkey(id)); }).catch(function () {});
+  }
+  function getVoice(id) {
+    if (blobs[id]) { return Promise.resolve(blobs[id]); }
+    return store('readonly', function (st) { return st.get(vkey(id)); }).then(function (b) {
+      if (!b) { throw new Error('recording missing'); }
+      blobs[id] = new Blob([b], { type: state.voice[id].type }); return blobs[id];
+    });
+  }
+  function voiceIds() { return Object.keys(state.voice).filter(function (id) { return TEXT_IDS.indexOf(id) !== -1; }); }
+  function clearVoices() { voiceIds().forEach(dropVoice); }
+
+  function voiceBox(q, changed) {
+    var box = h('div', { class: 'voice' }), msg = h('p', { class: 'vmsg', role: 'status' }), url = null;
+    function draw() {
+      box.innerHTML = '';
+      var v = state.voice[q.id];
+      if (v) {
+        var player = h('audio', { controls: '', preload: 'metadata', 'aria-label': 'Your recording' });
+        getVoice(q.id).then(function (b) { if (url) { URL.revokeObjectURL(url); } url = URL.createObjectURL(b); player.src = url; }).catch(function () {
+          dropVoice(q.id).then(function () { draw(); msg.textContent = 'That recording is no longer on this phone. Please record it again.'; changed(); });
+        });
+        box.appendChild(h('p', { class: 'vsaved', text: 'Recorded, ' + clock(v.secs) + '. Listen, or carry on.' }));
+        box.appendChild(player);
+        box.appendChild(h('div', { class: 'vrow' }, [
+          h('button', { class: 'link', type: 'button', text: 'Record again', on: { click: function () { start(); } } }),
+          h('button', { class: 'link', type: 'button', text: 'Delete', on: { click: function () { dropVoice(q.id); draw(); changed(); } } })
+        ]));
+      } else {
+        box.appendChild(h('button', { class: 'talk', type: 'button', on: { click: start } }, [h('span', { class: 'dot', 'aria-hidden': 'true' }), h('span', { text: 'Tap to talk' })]));
+      }
+      box.appendChild(msg);
+    }
+    function start() {
+      if (liveRec) { return; }
+      msg.textContent = 'Your phone may ask to use the microphone. Tap Allow.';
+      liveRec = { stop: function () {} };
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        var type = audioType(), parts = [], t0 = Date.now(), timer;
+        var rec = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 64000 } : undefined);
+        var label = h('span', { text: 'Stop, 0:00' });
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) { parts.push(e.data); } };
+        rec.onstop = function () {
+          clearInterval(timer); stream.getTracks().forEach(function (tr) { tr.stop(); });
+          liveRec = null; document.body.classList.remove('recording'); msg.textContent = '';
+          var blob = new Blob(parts, { type: (rec.mimeType || type || 'audio/webm').split(';')[0] });
+          if (!blob.size) { draw(); msg.textContent = 'Nothing was recorded. Please try again, or type.'; changed(); return; }
+          keepVoice(q.id, blob, Math.max(1, Math.round((Date.now() - t0) / 1000))); draw(); changed();
+        };
+        rec.start(1000);
+        liveRec = { stop: function () { if (rec.state !== 'inactive') { rec.stop(); } } };
+        document.body.classList.add('recording');
+        box.innerHTML = '';
+        box.appendChild(h('button', { class: 'talk on', type: 'button', on: { click: function () { liveRec && liveRec.stop(); } } }, [h('span', { class: 'dot', 'aria-hidden': 'true' }), label]));
+        msg.textContent = 'Listening. Take your time.'; box.appendChild(msg);
+        timer = setInterval(function () {
+          var n = (Date.now() - t0) / 1000; label.textContent = 'Stop, ' + clock(n);
+          if (n >= 600 && liveRec) { liveRec.stop(); }
+        }, 500);
+      }).catch(function () { liveRec = null; draw(); msg.textContent = 'The microphone is not available here. You can type your answer below.'; });
+    }
+    draw();
+    return box;
+  }
+
+  function uploadVoices(progress) {
+    var ids = voiceIds(), i = 0;
+    function next() {
+      if (i >= ids.length) { return Promise.resolve(); }
+      var id = ids[i++], v = state.voice[id];
+      if (v.path) { return next(); }
+      progress(i, ids.length);
+      return getVoice(id).then(function (b) {
+        var ext = v.type.indexOf('mp4') !== -1 ? 'm4a' : v.type.indexOf('ogg') !== -1 ? 'ogg' : 'webm';
+        var rnd = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+        var path = PROSPECT + '/' + id + '-' + rnd + '.' + ext;
+        return fetch(SUPABASE_URL + '/storage/v1/object/' + BUCKET + '/' + path, {
+          method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': v.type }, body: b
+        }).then(function (res) { if (!res.ok) { throw new Error('audio ' + res.status); } v.path = path; save(); return next(); });
+      });
+    }
+    return next();
+  }
   var hadSaved = false;
   var savedStep = 0;
   var returnToReview = false;
@@ -94,7 +211,7 @@
 
   function answered(q) {
     var a = state.answers[q.id];
-    if (q.type === 'text') { return !!(state.text[q.id] || '').trim(); }
+    if (q.type === 'text') { return !!(state.text[q.id] || '').trim() || !!state.voice[q.id]; }
     if (q.type === 'many') { return Array.isArray(a) && a.length > 0; }
     if (q.type === 'number') { return typeof a === 'number'; }
     return !!a;
@@ -109,6 +226,7 @@
       if (s && typeof s === 'object' && s.answers) {
         state.answers = s.answers || {};
         state.text = s.text || {};
+        state.voice = s.voice || {};
         savedStep = Math.min(Math.max(parseInt(s.step, 10) || 0, 0), REVIEW);
         hadSaved = answeredCount() > 0;
       }
@@ -123,6 +241,7 @@
   }
   function display(q) {
     var v = valueOf(q);
+    if (q.type === 'text' && state.voice[q.id]) { v = (v ? v + ' ' : '') + '(voice answer, ' + clock(state.voice[q.id].secs) + ')'; }
     if (Array.isArray(v)) { v = v.join(', '); }
     if (q.type === 'number' && v !== '') { v = v + ' ' + (q.unit || ''); }
     var extra = q.follow ? (state.text[q.follow.key] || '').trim() : '';
@@ -200,7 +319,7 @@
     var actions = h('div', { class: 'stack', style: 'margin-top:28px' });
     if (hadSaved) {
       actions.appendChild(h('button', { class: 'btn block', type: 'button', text: t('continue', 'Carry on where I left off'), on: { click: function () { go(savedStep || firstUnanswered()); } } }));
-      actions.appendChild(h('button', { class: 'link', type: 'button', text: t('restart', 'Start again from the beginning'), on: { click: function () { state.answers = {}; state.text = {}; hadSaved = false; go(1); } } }));
+      actions.appendChild(h('button', { class: 'link', type: 'button', text: t('restart', 'Start again from the beginning'), on: { click: function () { clearVoices(); state.answers = {}; state.text = {}; state.voice = {}; hadSaved = false; go(1); } } }));
     } else {
       actions.appendChild(h('button', { class: 'btn block', type: 'button', text: t('start', 'Start'), on: { click: function () { go(1); } } }));
     }
@@ -292,7 +411,8 @@
     }
 
     if (q.type === 'text') {
-      var ta = h('textarea', { class: 'field', placeholder: q.placeholder || '', 'aria-label': q.q });
+      if (canRecord()) { screen.appendChild(voiceBox(q, function () { syncActions(); })); }
+      var ta = h('textarea', { class: 'field', placeholder: q.placeholder || (canRecord() ? 'Or type here' : ''), 'aria-label': q.q });
       ta.value = state.text[q.id] || '';
       ta.addEventListener('input', function () { state.text[q.id] = ta.value; save(); });
       screen.appendChild(ta);
@@ -338,6 +458,8 @@
     var send = h('button', { class: 'btn block', type: 'button', text: t('send', 'Send to Adam') });
     var wa = h('a', { class: 'btn block quiet', href: 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(buildMessage()), target: '_blank', rel: 'noopener', text: t('whatsapp', 'Or send it on WhatsApp instead') });
 
+    // WhatsApp text cannot carry recordings, so it is only offered when everything was typed.
+    if (voiceIds().length) { wa.hidden = true; }
     if (n === 0) { send.disabled = true; note.textContent = 'Answer at least one question first.'; }
 
     send.addEventListener('click', function () {
@@ -345,8 +467,9 @@
       send.textContent = t('sending', 'Sending...');
       note.classList.remove('bad');
       note.textContent = 'One moment.';
-      submit().then(function () {
+      uploadVoices(function (a, b) { note.textContent = 'Sending recording ' + a + ' of ' + b + '. Please keep this page open.'; }).then(submit).then(function () {
         track('submitted', { step: DONE });
+        clearVoices();
         clearSaved();
         state.step = DONE;
         render();
@@ -355,7 +478,7 @@
         send.disabled = false;
         send.textContent = t('retry', 'Try again');
         note.classList.add('bad');
-        note.textContent = 'That did not go through. The WhatsApp button just below sends exactly the same answers.';
+        note.textContent = voiceIds().length ? 'That did not go through. Your answers are still safe on this phone. Check your connection and try again.' : 'That did not go through. The WhatsApp button just below sends exactly the same answers.';
       });
     });
 
@@ -387,6 +510,7 @@
     Q.forEach(function (q, i) {
       // n keeps question order: Postgres jsonb does not preserve key order.
       var entry = { n: i + 1, question: q.q, answer: valueOf(q), type: q.type };
+      if (state.voice[q.id] && state.voice[q.id].path) { entry.voice = BUCKET + '/' + state.voice[q.id].path; entry.voice_seconds = state.voice[q.id].secs; }
       if (q.type === 'number' && q.unit) { entry.unit = q.unit; }
       if (q.follow) {
         var extra = (state.text[q.follow.key] || '').trim();
