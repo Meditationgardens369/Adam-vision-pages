@@ -9,11 +9,33 @@ window.INTAKE = {
   "headline": "hours",
   "questions": [
     {
+      "id": "topics",
+      "type": "many",
+      "short": "Loves talking about",
+      "q": "What could you talk about all day?",
+      "hint": "Tap as many as you like.",
+      "opts": [
+        "Children in nature",
+        "Being a parent",
+        "Learning through projects",
+        "My own healing",
+        "Community",
+        "Something else"
+      ]
+    },
+    {
+      "id": "hours",
+      "type": "text",
+      "short": "Why it matters",
+      "q": "Pick one of those and tell me why it matters to you.",
+      "hint": "Tap the button and just talk, or type if you prefer. If something else comes to mind, talk about that."
+    },
+    {
       "id": "describe",
       "type": "text",
       "short": "What you do",
       "q": "When someone asks what you do, what do you tell them?",
-      "hint": "Tap the button and just talk, or type if you prefer."
+      "hint": ""
     },
     {
       "id": "origin",
@@ -86,18 +108,25 @@ window.INTAKE = {
       "hint": ""
     },
     {
-      "id": "hours",
-      "type": "text",
-      "short": "Could talk for hours",
-      "q": "What could you talk about for hours, that nobody ever asks you?",
-      "hint": "This is the answer I will read first."
-    },
-    {
       "id": "message",
       "type": "text",
       "short": "The one thing",
       "q": "If people remember one thing from our conversation, what should it be?",
       "hint": ""
+    },
+    {
+      "id": "reach",
+      "type": "many",
+      "short": "Who to reach",
+      "q": "Who do you most want to reach?",
+      "hint": "Tap as many as you like.",
+      "opts": [
+        "Parents",
+        "Teachers",
+        "Other healers",
+        "People going through a hard time",
+        "Anyone who is curious"
+      ]
     },
     {
       "id": "offlimits",
@@ -131,7 +160,7 @@ window.INTAKE = {
   "introTitle": "A few questions, <em>so our conversation can go somewhere good.</em>",
   "introNote": "I want to ask you about things that matter to you. You can talk or type, and skip anything.",
   "ui": {
-    "howLong": "16 questions, 10 to 15 minutes. You can stop and carry on later on the same phone.",
+    "howLong": "18 questions, 10 to 15 minutes. You can stop and carry on later on the same phone.",
     "resume": "",
     "private": "Only Adam and Brigitte see your answers. We won't publish them.",
     "reviewTitle": "That is everything. Have a look, then send it.",
